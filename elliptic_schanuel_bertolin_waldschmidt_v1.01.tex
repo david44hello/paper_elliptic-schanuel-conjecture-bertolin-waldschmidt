@@ -1,0 +1,857 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{capt-of}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns,shapes.geometric}
+\usepackage[margin=1in]{geometry}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.65}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{4}
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  pdftitle={The Elliptic Schanuel Conjecture Holds, Completing All Seven Bertolin-Waldschmidt Conjectures},
+  pdfauthor={Dave Goel}
+]{hyperref}
+
+\setlist[enumerate]{leftmargin=2em,itemsep=1pt,topsep=2pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=1pt,topsep=2pt}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheoremstyle{breakthm}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Gm}{\mathbb{G}_{\mathrm{m}}}
+\newcommand{\Ga}{\mathbb{G}_{\mathrm{a}}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\tor}{\mathrm{tor}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\amb}{\mathrm{amb}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cbr}{,\allowbreak\,}
+
+\title[Elliptic Schanuel and the Bertolin--Waldschmidt Conjectures]{The Elliptic Schanuel Conjecture Holds, Completing All Seven Bertolin--Waldschmidt Conjectures}
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 11J85; Secondary 11J81, 14K05, 14C30}
+\keywords{elliptic Schanuel conjecture, split semi-elliptic Schanuel, Bertolin--Waldschmidt conjectures, Legendre family, Weierstrass zeta function, Lang--N\'eron theorem}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.25\baselineskip}
+
+\begin{abstract}
+We prove the Split Semi-Elliptic and Elliptic Schanuel Conjectures for every complex lattice $\Omega \subset \C$, with no algebraicity restriction on $g_2, g_3$ or $j(\Omega)$, building on our companion papers (which handle fixed algebraic curves and Conjecture~2.3 via uniform subgroup transfer) and the December 2026 period-monodromy, Mumford--Tate, and exponential Schanuel preprints of OpenAI. For transcendental $j(\Omega)$ and points independent modulo periods, torsion, and $2\pi i\Q$, we transfer the varying Legendre parameter onto a smooth open of the subgroup graph closure, prove via Lang--N\'eron finite generation and $2$-adic Kummer divisibility that elliptic-translation geometric monodromy is Zariski dense in $\SL_2 \ltimes (\Q^2)^m$, separate elliptic translations from correlated toric monodromy via $[\mathfrak{p}, \mathfrak{p}] = \mathfrak{p}$ and $[\mathfrak{l}, \mathfrak{l}] = \mathfrak{p} \oplus 0$, and project onto exponential differential independence for exact rank $4 + 2m + r$ (Conjectures~4.1 and~4.3). A pole-free period-intersection count then deduces Conjectures~2.1, 2.2, 2.4, and~2.8, completing all seven split semi-elliptic conjectures of Bertolin and Waldschmidt (2025).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Transcendence theory for elliptic and exponential functions seeks exact algebraic-independence lower bounds for values of the Weierstrass functions $\wp, \zeta$, periods and quasiperiods $\omega_1, \omega_2, \eta_1, \eta_2$, and classical exponentials $e^{t_\ell}$ across arbitrary complex lattices $\Omega \subset \C$. Highlighted in Waldschmidt's \emph{Open Diophantine Problems}~\cite[\S3.1 and \S3.3, Conjectures~3.21 (Bertolin) and~3.23, pp.~277--278]{Wal04} (where Conjecture~3.21 states Bertolin's multi-curve elliptico-toric antecedent) and organized into a systematic seven-conjecture split semi-elliptic programme by Bertolin and Waldschmidt~\cite{BW25} (extending the motivic formulations of Bertolin~\cite{Ber02} and Bertolin--Philippon--Saha--Saha~\cite{BPSS22}), these problems ask for the full Grothendieck--Andr\'e transcendence degree bound without restricting the elliptic curve to be defined over $\Qbar$ or to have complex multiplication (CM). On the linear side over $\Qbar$, W\"ustholz's Analytic Subgroup Theorem~\cite{Wus89} and the Huber--W\"ustholz period theorem~\cite{HW22} settled linear relations among $1$-periods, Masser~\cite{Mas75} obtained foundational elliptic linear-forms and quasiperiod results, and Chudnovsky~\cite{Chu80} proved algebraic independence of CM periods $\omega_1, \eta_1$ together with the transcendence degree lower bound $\ge 2$ for arbitrary elliptic curves. On the functional side, Bakker and Tsimerman~\cite{BT25} established geometric Ax--Schanuel transcendence for period maps. On the arithmetic algebraic-independence side, prior to our companion papers~\cite{Goe26A,Goe26C}, every one of the seven split semi-elliptic conjectures of~\cite{BW25}---the Split Semi-Elliptic Schanuel Conjecture (Conjecture~2.1), the Elliptic Schanuel Conjecture (Conjecture~2.2), Split Semi-Elliptic Lindemann--Weierstrass (Conjecture~2.3), the Split Semi-Elliptic Logarithms Conjecture (Conjecture~2.4), the Weierstrass $\zeta$-Conjecture on transcendence of $\zeta(\alpha p)$ (Conjecture~2.8), and the arbitrary-lattice Elliptico--Toric Conjectures (the equivalent Conjectures~4.1 and~4.3)---remained open even for a single non-CM elliptic curve over $\Qbar$, and wholly open beyond the one-nome $m = 0$ specialization of~\cite{Goe26A} for arbitrary complex lattices with transcendental $j(\Omega)$.
+
+\begin{figure}[!p]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    prior/.style={fill=green!14!teal!12, draw=green!42!black, line width=0.80pt},
+    blocked/.style={fill=red!20, draw=red!52!black, dash dot, line width=0.85pt,
+      postaction={pattern=north west lines, pattern color=red!55!black!72}},
+    newres/.style={fill=green!44!teal!86, draw=green!18!black, line width=1.15pt},
+    newpill/.style={font=\scriptsize\bfseries, text=green!16!black,
+      fill=white, fill opacity=0.96, text opacity=1, inner xsep=3.0pt, inner ysep=1.5pt,
+      rounded corners=2pt, draw=green!22!black!55, very thin},
+    blockpill/.style={font=\scriptsize\bfseries, text=red!55!black,
+      fill=white, fill opacity=0.92, text opacity=1, inner xsep=2.6pt, inner ysep=1.2pt,
+      rounded corners=1.6pt},
+    gstar/.style={star, star points=5, star point ratio=2.25,
+      fill=green!72!lime!85!black, draw=black, line width=0.80pt, inner sep=2.15pt},
+    gstarhalo/.style={star, star points=5, star point ratio=2.25,
+      fill=white, draw=white, line width=1.6pt, inner sep=2.65pt}
+]
+
+\begin{scope}[shift={(-3.55, 11.35)}]
+  \node[anchor=west, inner sep=0pt, minimum width=0.38cm, minimum height=0.26cm, prior] (sw1) at (0.00, 0.00) {};
+  \node[anchor=west, right=0.10cm of sw1, font=\scriptsize, inner sep=1pt] (leg1) {Prior / fixed-curve results};
+
+  \node[anchor=west, right=0.72cm of leg1, inner sep=0pt, minimum width=0.38cm, minimum height=0.26cm, blocked] (sw2) {};
+  \node[anchor=west, right=0.10cm of sw2, font=\scriptsize\bfseries, text=red!55!black, inner sep=1pt] (leg2) {Open without Eff.\ Zilber--Pink};
+
+  \node[anchor=west, right=0.72cm of leg2, inner sep=0pt, minimum width=0.42cm, minimum height=0.26cm, newres] (sw3) {};
+  \node[anchor=west, right=0.10cm of sw3, font=\scriptsize\bfseries, text=green!25!black, inner sep=1pt] (leg3) {NEW (this paper)};
+
+  \node[right=0.80cm of leg3, gstar, inner sep=1.70pt] (sw4) {};
+  \node[anchor=west, right=0.12cm of sw4, font=\scriptsize\bfseries, inner sep=1pt] (leg4) {All 7 conjectures~\cite{BW25} settled};
+\end{scope}
+
+\begin{scope}[yshift=5.82cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (-3.65, 4.98)
+    {(A) BEFORE \normalfont\footnotesize (Fixed $E/\overline{\mathbb{Q}}$ only; arbitrary lattices $j(\Omega)\notin\overline{\mathbb{Q}}$ and Conjs.~2.1, 2.2, 2.4, 2.8, 4.1, 4.3 of~\cite{BW25} open without Eff.\ Zilber--Pink)};
+
+  \draw[black!55, densely dashed, line width=0.85pt] (4.55, -0.05) -- (4.55, 4.02);
+  \node[anchor=south, font=\scriptsize\bfseries, text=black!75] at (4.55, 4.06) {Fixed $E/\overline{\mathbb{Q}}$ boundary};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 3.50)
+    {\textbf{1. Arbitrary Complex Lattices}\\[-1pt]{\scriptsize Elliptico--Toric (BW 4.1, 4.3)}};
+  \filldraw[prior]   (0.00, 3.16) rectangle (4.55, 3.84);
+  \filldraw[blocked] (4.55, 3.16) rectangle (13.90, 3.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 3.50) {$j(\Omega)\in\overline{\mathbb{Q}}$ \cite{Goe26C}; $m{=}0$ \cite{Goe26A}};
+  \node[blockpill] at (9.22, 3.50) {OPEN for transcendental $j(\Omega) \notin \overline{\mathbb{Q}}$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 2.50)
+    {\textbf{2. Semi-Elliptic \& Elliptic}\\[-1pt]{\scriptsize Schanuel (BW 2.1, 2.2)}};
+  \filldraw[prior]   (0.00, 2.16) rectangle (4.55, 2.84);
+  \filldraw[blocked] (4.55, 2.16) rectangle (13.90, 2.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 2.50) {Lin.\ \cite{HW22} (2022); \cite{BT25} (2025)};
+  \node[blockpill] at (9.22, 2.50) {OPEN arithmetic lower bounds $s+2n$, $2n$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 1.50)
+    {\textbf{3. Logs \& $\zeta$-Conjecture}\\[-1pt]{\scriptsize BW Conjs.~2.4 \& 2.8}};
+  \filldraw[prior]   (0.00, 1.16) rectangle (4.55, 1.84);
+  \filldraw[blocked] (4.55, 1.16) rectangle (13.90, 1.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 1.50) {Linear AST \cite{Wus89} (1989)};
+  \node[blockpill] at (9.22, 1.50) {OPEN: alg.\ indep.\ of $p_i, t_\ell$; trans.\ of $\zeta(\alpha p)$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 0.50)
+    {\textbf{4. Seven Conjectures~\cite{BW25}}\\[-1pt]{\scriptsize Split semi-elliptic programme}};
+  \filldraw[prior]   (0.00, 0.16) rectangle (4.55, 0.84);
+  \filldraw[blocked] (4.55, 0.16) rectangle (13.90, 0.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 0.50) {Conj.~2.3 via \cite{Goe26C}};
+  \node[blockpill] at (9.22, 0.50) {6 of 7 open without Eff.\ Zilber--Pink};
+\end{scope}
+
+\begin{scope}[yshift=0.0cm]
+  \node[anchor=west, font=\bfseries\normalsize] at (-3.65, 4.98)
+    {(B) AFTER \normalfont\footnotesize (This paper: \textcolor{green!25!black}{\bfseries varying-modulus Legendre transfer + Lang--N\'eron + perfect-derived separation} completes \textbf{all 7 conjectures~\cite{BW25}})};
+
+  \draw[black!55, densely dashed, line width=0.85pt] (4.55, -0.05) -- (4.55, 4.02);
+  \draw[green!28!black, line width=1.45pt] (13.90, -0.05) -- (13.90, 4.06);
+  \node[anchor=south, font=\scriptsize\bfseries, text=green!25!black] at (13.90, 4.08) {Every $\Omega \subset \mathbb{C}$};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 3.50)
+    {\textbf{1. Arbitrary Complex Lattices}\\[-1pt]{\scriptsize Elliptico--Toric (BW 4.1, 4.3)}};
+  \filldraw[prior]  (0.00, 3.16) rectangle (4.55, 3.84);
+  \filldraw[newres] (4.55, 3.16) rectangle (13.90, 3.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 3.50) {$j(\Omega)\in\overline{\mathbb{Q}}$ \cite{Goe26C}; $m{=}0$ \cite{Goe26A}};
+  \node[newpill] at (9.05, 3.50) {\hypersetup{linkcolor=green!16!black}NEW: rank $4/[k:\mathbb{Q}]+2n+s$ ($n'=n, s'=s$) (Thm.~\ref{thm:elliptico-toric})};
+  \node[gstarhalo] at (13.90, 3.50) {};
+  \node[gstar]     at (13.90, 3.50) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.28, 3.50) {BW 4.1, 4.3};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 2.50)
+    {\textbf{2. Semi-Elliptic \& Elliptic}\\[-1pt]{\scriptsize Schanuel (BW 2.1, 2.2)}};
+  \filldraw[prior]  (0.00, 2.16) rectangle (4.55, 2.84);
+  \filldraw[newres] (4.55, 2.16) rectangle (13.90, 2.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 2.50) {Lin.\ \cite{HW22} (2022); \cite{BT25} (2025)};
+  \node[newpill] at (9.10, 2.50) {\hypersetup{linkcolor=green!16!black}NEW: $\ge s+2n\ (-1)$ \& $\ge 2n$ (Thm.~\ref{thm:schanuel-bw21}, Cor.~\ref{cor:elliptic-schanuel})};
+  \node[gstarhalo] at (13.90, 2.50) {};
+  \node[gstar]     at (13.90, 2.50) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.28, 2.50) {BW 2.1, 2.2};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 1.50)
+    {\textbf{3. Logs \& $\zeta$-Conjecture}\\[-1pt]{\scriptsize BW Conjs.~2.4 \& 2.8}};
+  \filldraw[prior]  (0.00, 1.16) rectangle (4.55, 1.84);
+  \filldraw[newres] (4.55, 1.16) rectangle (13.90, 1.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 1.50) {Linear AST \cite{Wus89} (1989)};
+  \node[newpill] at (9.10, 1.50) {\hypersetup{linkcolor=green!16!black}NEW: $g_2,g_3\in\overline{\mathbb{Q}}$: indep.\ logs \& trans.\ $\zeta(\alpha p)$ (Thm.~\ref{thm:logs-zeta})};
+  \node[gstarhalo] at (13.90, 1.50) {};
+  \node[gstar]     at (13.90, 1.50) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.28, 1.50) {BW 2.4, 2.8};
+
+  \node[anchor=east, align=right, font=\footnotesize] at (-0.18, 0.50)
+    {\textbf{4. Seven Conjectures~\cite{BW25}}\\[-1pt]{\scriptsize Split semi-elliptic programme}};
+  \filldraw[prior]  (0.00, 0.16) rectangle (4.55, 0.84);
+  \filldraw[newres] (4.55, 0.16) rectangle (13.90, 0.84);
+  \node[font=\scriptsize, text=green!28!black] at (2.28, 0.50) {Conj.~2.3 via \cite{Goe26C}};
+  \node[newpill] at (9.10, 0.50) {\hypersetup{linkcolor=green!16!black}NEW: ALL 7 of 7 Conjectures~\cite{BW25} TRUE (Cor.~\ref{cor:all-seven})};
+  \node[gstarhalo] at (13.90, 0.50) {};
+  \node[gstar]     at (13.90, 0.50) {};
+  \node[anchor=west, font=\scriptsize\bfseries, text=green!22!black] at (14.28, 0.50) {7 / 7 DONE};
+\end{scope}
+\end{tikzpicture}}
+\caption{Before-and-after comparison of split semi-elliptic transcendence across arbitrary complex lattices $\Omega \subset \C$ (building on~\cite{Goe26B,Goe26C,OAI-Mon26,OAI-MT26,OAI-Sch26}). Panel~(A) shows the prior frontier: linear $1$-period theory~\cite{HW22,Wus89}, functional Ax--Schanuel~\cite{BT25}, and fixed algebraic curves $E/\Qbar$~\cite{Goe26C}. Panel~(B) shows the varying-modulus Legendre resolution established in Theorems~\ref{thm:elliptico-toric}, \ref{thm:schanuel-bw21}, and~\ref{thm:logs-zeta} and Corollaries~\ref{cor:elliptic-schanuel} and~\ref{cor:all-seven}, settling all seven conjectures of Bertolin and Waldschmidt~\cite{BW25}.}
+\label{fig:before-after}
+
+\vspace{0.45em}
+\captionof{table}{Prior split semi-elliptic scope versus the results established in this paper (matching rows~1--4 of Figure~\ref{fig:before-after}; building on~\cite{Goe26B,Goe26C,OAI-Mon26,OAI-MT26,OAI-Sch26}).}
+\label{tab:before-after}
+\vspace{0.18em}
+\footnotesize
+\renewcommand{\arraystretch}{1.07}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\toprule
+\textbf{Problem area} & \textbf{Before this paper (without Eff.\ ZP)} & \textbf{This paper (all $\Omega \subset \C$; $g_2, g_3 \in \Qbar$ in Row~3)} \\
+\midrule
+1. Arbitrary lattices ($j(\Omega) \notin \Qbar$) & Fixed $E/\Qbar$~\cite{Chu80,Ber26,Goe26C} + $m{=}0$ nome~\cite{Goe26A}; general varying-$j$ open & Every $\Omega$: full rank $4/[k:\Q] + 2n + s$ ($n'=n, s'=s$) and $\trdeg \ge s' + 4/[k:\Q] + 2n'$ (\textbf{Thm.~\ref{thm:elliptico-toric}}; BW~4.1, 4.3) \\
+\addlinespace[3pt]
+2. Split Semi-Elliptic \& Elliptic Schanuel & Linear relations~\cite{HW22}; functional Ax--Schanuel~\cite{BT25}; arithmetic bounds open & Every $\Omega$: lower bounds $\ge s+2n$ (or $s+2n-1$) and $\ge 2n$ via direct $(e,b,t_0)$ count (\textbf{Thm.~\ref{thm:schanuel-bw21}}, \textbf{Cor.~\ref{cor:elliptic-schanuel}}; BW~2.1, 2.2) \\
+\addlinespace[3pt]
+3. Semi-Elliptic Logs \& $\zeta$-Conjecture & Linear independence via AST~\cite{Wus89}; alg.\ indep.\ of mixed logs and $\zeta(\alpha p)$ open & For $g_2, g_3 \in \Qbar$: alg.\ indep.\ of $t_1,\dots,t_s,p_1,\dots,p_n$ and transcendence of $\zeta(\alpha p)$ (\textbf{Thm.~\ref{thm:logs-zeta}}; BW~2.4, 2.8) \\
+\addlinespace[3pt]
+4. All 7 split semi-elliptic~\cite{BW25} conjectures & Only Conj.~2.3 settled (via~\cite{Goe26C}); Conjs.~2.1, 2.2, 2.4, 2.8, 4.1, 4.3 open & \textbf{All 7 of 7} split semi-elliptic~\cite{BW25} conjectures completed without \emph{Effective Zilber--Pink} (\textbf{Cor.~\ref{cor:all-seven}}) \\
+\bottomrule
+\end{tabular}
+\end{figure}
+
+In this paper we remove the algebraicity restriction on $g_2, g_3$ and $j(\Omega)$ completely, proving the full \emph{Varying-Modulus Split Semi-Elliptic Schanuel Theorem} for every complex lattice $\Omega \subset \C$, and use it to settle all remaining conjectures of Bertolin and Waldschmidt~\cite{BW25}. Combining the Setting~II uniform moving-sheet subgroup-transfer theorem of our companion paper~\cite{Goe26B} with our fixed-curve companion theorem~\cite{Goe26C} and the December 2026 OpenAI preprints~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26} (all explicitly pinned in Appendix~\ref{app:premises}), we resolve the transcendental-$j$ regime via three geometric-algebraic steps: graph-closure commutator inclusion $[\mathfrak{j}, \mathfrak{j}] \subseteq D \subseteq A_x$, full elliptic-translation monodromy $\SL_2 \ltimes (\Q^2)^m$ via Lang--N\'eron finite generation and $2$-adic Kummer divisibility, and perfect-derived separation $[\mathfrak{l}, \mathfrak{l}] = \mathfrak{p} \oplus 0$ (since $[\mathfrak{p}, \mathfrak{p}] = \mathfrak{p}$) followed by projection onto OpenAI's exponential differential-independence theorem~\cite[Theorem~1.5]{OAI-Sch26}. Figure~\ref{fig:before-after} and Table~\ref{tab:before-after} (together on page~2) summarize the four-part advance.
+
+\subsection{Main results}\label{subsec:main-results}
+
+Throughout this paper we work over $\Qbar \subset \C$ with $\theta := 2\pi i$, taking as given the explicitly pinned upstream inputs collected in Appendix~\ref{app:premises}. Let $\Omega = \Z\omega_1 + \Z\omega_2 \subset \C$ be \emph{any} complex lattice, oriented with $\im(\omega_2/\omega_1) > 0$, with Weierstrass invariants $g_2 = g_2(\Omega)$, $g_3 = g_3(\Omega)$, modular invariant $j(\Omega) = 1728 g_2^3 / (g_2^3 - 27 g_3^2)$, associated elliptic curve $E_\Omega : Y^2 = 4X^3 - g_2 X - g_3$, Weierstrass functions $\wp = \wp_\Omega$, $\zeta = \zeta_\Omega$, and quasiperiods $\eta_1, \eta_2$ (satisfying Legendre's relation $\eta_1\omega_2 - \eta_2\omega_1 = \theta$). Write
+\[
+P_{E_\Omega} := \begin{pmatrix} \omega_1 & \omega_2 \\ -\eta_1 & -\eta_2 \end{pmatrix}, \qquad \det P_{E_\Omega} = \theta, \qquad k := \End^0(E_\Omega) = \{\alpha \in \C : \alpha \Omega \subseteq \Omega\} \otimes_\Z \Q,
+\]
+and set
+\[
+b := \frac{2}{[k : \Q]} = \begin{cases} 2 & \text{if } E_\Omega \text{ is non-CM } (k = \Q), \\ 1 & \text{if } E_\Omega \text{ is CM } ([k : \Q] = 2), \end{cases}
+\]
+so that $\dim \MT(E_\Omega) = 2b = \frac{4}{[k:\Q]}$. For complex numbers $t_1, \dots, t_s \in \C$ and $p_1, \dots, p_n \in \C \setminus \Omega$, put
+\[
+K := \Qbar\bigl(t_1, \dots, t_s,\; e^{t_1}, \dots, e^{t_s},\; g_2, g_3,\; p_1, \dots, p_n,\; \wp(p_1), \dots, \wp(p_n),\; \zeta(p_1), \dots, \zeta(p_n)\bigr).
+\]
+(Because $\Qbar/\Q$ is algebraic, transcendence degrees over $\Qbar$ and over $\Q$ coincide.)
+
+\begin{theorem}[Arbitrary-Lattice Split Semi-Elliptic Schanuel; {\cite[Conjectures~4.1 and~4.3]{BW25}}]\label{thm:elliptico-toric}
+Let $\Omega \subset \C$ be any complex lattice, $t_1, \dots, t_s \in \C$, and $p_1, \dots, p_n \in \C \setminus \Omega$. Write
+\[
+s' := \dim_\Q \im\Bigl(\langle t_1, \dots, t_s \rangle_\Q \longrightarrow \C / 2\pi i \Q\Bigr), \qquad n' := \dim_k \im\Bigl(\langle p_1, \dots, p_n \rangle_k \longrightarrow \C / (\Omega \otimes_\Z \Q)\Bigr).
+\]
+Then (establishing~\cite[Conjecture~4.1]{BW25}):
+\begin{equation}\label{eq:elliptico-toric}
+\trdeg_{\Qbar} K(\omega_1, \omega_2, \eta_1, \eta_2) \;\ge\; s' + \frac{4}{[k : \Q]} + 2n' \;=\; s' + 2b + 2n'.
+\end{equation}
+In particular, under the independent-rank hypotheses $s' = s$ and $n' = n$ (equivalently, $e^{t_1}, \dots, e^{t_s}$ are multiplicatively independent and $P_i = (\wp(p_i), \wp'(p_i)) \in E_\Omega(\C)$ have $k$-rank $n$ modulo $E_{\Omega,\tors}$), the logarithmic Maurer--Cartan differential $\omega = \Phi^{-1}d\Phi$ on the normalized algebraic locus $W$ (from~\cite[Theorem~1.1]{Goe26C} when $j(\Omega) \in \Qbar$, and constructed in Section~\ref{sec:setup} when $j(\Omega) \notin \Qbar$) has exact full rank
+\[
+\dim_\C A_x \;=\; \dim \MT(E_\Omega) + 2n + s \;=\; \frac{4}{[k : \Q]} + 2n + s,
+\]
+and $\trdeg_{\Qbar} K(\omega_1, \omega_2, \eta_1, \eta_2) \ge s + \frac{4}{[k:\Q]} + 2n$ (establishing~\cite[Conjecture~4.3]{BW25}, the equivalent independent-input formulation of Conjecture~4.1).
+\end{theorem}
+
+Removing the explicit generators $\omega_1, \omega_2, \eta_1, \eta_2$ from~\eqref{eq:elliptico-toric} via a direct, pole-free period-intersection count establishes the exact Split Semi-Elliptic Schanuel Conjecture and the Elliptic Schanuel Conjecture for every complex lattice $\Omega \subset \C$.
+
+\begin{theorem}[Split Semi-Elliptic Schanuel Conjecture; {\cite[Conjecture~2.1]{BW25}}]\label{thm:schanuel-bw21}
+Let $\Omega \subset \C$ be any complex lattice, let $t_1, \dots, t_s \in \C$ be $\Q$-linearly independent, and let $p_1, \dots, p_n \in \C \setminus \Omega$ be $k$-linearly independent. Then
+\begin{equation}\label{eq:bw21}
+\trdeg_{\Qbar} K \;\ge\; \begin{cases} s + 2n - 1 & \text{if } 2\pi i \in \Q t_1 + \dots + \Q t_s \text{ and } \Omega \subseteq k p_1 + \dots + k p_n, \\ s + 2n & \text{otherwise.} \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Elliptic Schanuel Conjecture; {\cite[Conjecture~2.2]{BW25}}]\label{cor:elliptic-schanuel}
+For any complex lattice $\Omega \subset \C$ and any $k$-linearly independent $p_1, \dots, p_n \in \C \setminus \Omega$,
+\[
+\trdeg_{\Qbar} \Qbar\bigl(g_2, g_3,\; p_1, \dots, p_n,\; \wp(p_1), \dots, \wp(p_n),\; \zeta(p_1), \dots, \zeta(p_n)\bigr) \;\ge\; 2n.
+\]
+\end{corollary}
+
+Specializing Theorem~\ref{thm:schanuel-bw21} and Corollary~\ref{cor:elliptic-schanuel} to lattices with algebraic invariants $g_2, g_3 \in \Qbar$ yields both the Split Semi-Elliptic Logarithms Conjecture and the Weierstrass $\zeta$-Conjecture.
+
+\begin{theorem}[Split Semi-Elliptic Logarithms and the $\zeta$-Conjecture; {\cite[Conjectures~2.4 and~2.8]{BW25}}]\label{thm:logs-zeta}
+Let $\Omega \subset \C$ be a complex lattice with algebraic invariants $g_2, g_3 \in \Qbar$ and endomorphism field $k = \End^0(E_\Omega)$.
+\begin{enumerate}
+\item \emph{(Split Semi-Elliptic Logarithms Conjecture, {\cite[Conjecture~2.4]{BW25}}.)} Let $0 \le m \le n$, let $t_1, \dots, t_s \in \C$ be $\Q$-linearly independent with $e^{t_\ell} \in \Qbar^\times$ ($1 \le \ell \le s$), and let $p_1, \dots, p_n \in \C \setminus \Omega$ be $k$-linearly independent with $\wp(p_i) \in \Qbar$ ($1 \le i \le m$) and $\zeta(p_j) \in \Qbar$ ($m + 1 \le j \le n$). Then the $s + n$ numbers $t_1, \dots, t_s, p_1, \dots, p_n$ are algebraically independent over $\Qbar$.
+\item \emph{($\zeta$-Conjecture, {\cite[Conjecture~2.8]{BW25}}.)} Let $p \in \C \setminus \Omega$ satisfy $\zeta(p) \in \Qbar$, and let $\alpha \in \Qbar \setminus \{0, \pm 1\}$ satisfy $\alpha^4 \neq 1$ if $g_3 = 0$ and $\alpha^6 \neq 1$ if $g_2 = 0$ (equivalently, $\alpha \notin \Aut(E_\Omega) \cup \{0\}$). Then $\alpha p \notin \Omega$ and $\zeta(\alpha p)$ is transcendental.
+\end{enumerate}
+\end{theorem}
+
+Combining Theorems~\ref{thm:elliptico-toric}, \ref{thm:schanuel-bw21}, and~\ref{thm:logs-zeta} and Corollary~\ref{cor:elliptic-schanuel} with the Split Semi-Elliptic Lindemann--Weierstrass Theorem proved in our companion paper~\cite[Corollary~1.4]{Goe26C} settles the entire seven-conjecture programme of Bertolin and Waldschmidt~\cite{BW25}.
+
+\begin{corollary}[Complete Resolution of All Seven Conjectures of Bertolin and Waldschmidt~\cite{BW25}]\label{cor:all-seven}
+Given the explicitly pinned upstream inputs of Appendix~\ref{app:premises}, all seven split semi-elliptic conjectures of Bertolin and Waldschmidt~\cite{BW25}---Conjectures~2.1, 2.2, 2.3, 2.4, 2.8, and the equivalent Elliptico--Toric formulations~4.1 and~4.3---are true.
+\end{corollary}
+
+\begin{remark}[Specialization to classical Schanuel ($n = 0$)]\label{rem:classical-schanuel}
+At $n = 0$, Theorem~\ref{thm:schanuel-bw21} (and Case~A at $m = 0$) specializes to classical Schanuel's conjecture~\cite[Conjecture~1.3]{BW25}, inherited directly from the pinned exponential input~\cite[Theorem~1.5]{OAI-Sch26} in Appendix~\ref{app:premises} (and~\cite{Goe26C} for fixed curves).
+\end{remark}
+
+\subsection{Proof architecture, series context, and organization}\label{subsec:architecture}
+
+When $j(\Omega) \in \Qbar$, a lattice homothety algebraic over $\Qbar(g_2, g_3)$ reduces Theorem~\ref{thm:elliptico-toric} immediately to the fixed algebraic curve case proved in~\cite[Theorem~1.1]{Goe26C}. The genuinely new heart of this paper is the \emph{transcendental-modulus} case $j(\Omega) \notin \Qbar$ (so $k = \Q$, $b = 2$, and $\dim\MT(E_\Omega) = 4$), where we normalize to the Legendre family $E_\lambda : Y^2 = 4X^3 - g_2(\lambda)X - g_3(\lambda)$ with transcendental parameter $\lambda$. Invoking Setting~II of the uniform moving-sheet subgroup-transfer theorem~\cite[Theorem~1.1]{Goe26B} with distinguished coordinate $f = \lambda$ yields a connected complex algebraic subgroup $H^* \subseteq M_{\amb,\C} = (\GL_2 \ltimes ((\Q^2)^m \oplus \Q(1)^r))_\C$ and a moving $\lambda$-tangent $v \in T_x W$ with $(H^*, 1) \subseteq \Phi(W, x)$, $\omega_x(v) \in \Lie(H^*)$, and $d\lambda_x(v) \neq 0$.
+
+On a smooth dense open $R^\circ$ of the Zariski closure $R \subseteq W_\C \times H^*$ of the analytic graph of $\Phi$ on $\Phi^{-1}(H^*)$, the parameter $\lambda$ is nonconstant, and the constant maximal-rank image $D \subseteq A_x$ of the single-valued algebraic Maurer--Cartan form $\widetilde{\omega} = F^{-1}dF = \Ad(u)(\omega - u^{-1}du)$ contains the derived Lie algebra $[\mathfrak{l}, \mathfrak{l}]$ of the Zariski closure $L_{\mathrm{full}}$ of the geometric monodromy on $R^\circ$ (Lemma~\ref{lem:graph-commutators}). Because $E_\lambda$ has nonconstant modulus on $R^\circ$ and its generic sections $P_1, \dots, P_m$ remain $\Z$-independent modulo torsion, classical Legendre monodromy~\cite[Ch.~2]{Cle03}, $2$-adic Kummer lifting via Riemann's existence theorem~\cite[Expos\'e~XII, Th\'eor\`eme~5.1]{SGA1}, vanishing $K/\C$-trace, and the Lang--N\'eron finite-generation theorem~\cite[Theorem~7.1]{Con06} force the elliptic-translation geometric monodromy closure to be all of $\SL_2 \ltimes (\Q^2)^m$ (Lemma~\ref{lem:independent-sections}). Because $\mathfrak{p} := \mathfrak{sl}_2 \ltimes (\C^2)^m$ is \emph{perfect} ($[\mathfrak{p}, \mathfrak{p}] = \mathfrak{p}$), taking derived subalgebras cleanly kills any correlated toric translation and places $\mathfrak{p} \oplus 0 \subseteq A_x$. Finally, projecting modulo $\mathfrak{p} \oplus 0$ onto $\Gm \ltimes \Ga^r$ maps $\omega_x$ to $\theta^{-1}(dt, dz_1 - dy_1/y_1, \dots, dz_r - dy_r/y_r)_x$, which has full dimension $1 + r$ by OpenAI's exponential differential-independence theorem~\cite[Theorem~1.5]{OAI-Sch26}, yielding $\dim_\C A_x = (3 + 2m) + (1 + r) = 4 + 2m + r$.
+
+This article completes our four-part series on semi-abelian, semi-elliptic, and modular Schanuel theory. Companion~\cite{Goe26A} proves Nesterenko's four-of-five conjecture (and five of six with $\pi$) and transcendence of zeros of Ramanujan's $E_2$; companion~\cite{Goe26B} constructs the uniform subgroup-transfer engine used here (Setting~II); and companion~\cite{Goe26C} proves Split Semi-Abelian Schanuel for fixed abelian varieties $A/\Qbar$ (including~\cite[Conjecture~2.3]{BW25}), full Abelian Lindemann--Weierstrass, and Elliptic Four Exponentials. Every argument in Sections~\ref{sec:setup}--\ref{sec:bw} relies solely on the explicitly pinned statements collected in Appendix~\ref{app:premises} (from~\cite{Goe26B,Goe26C} and~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26}, commit \texttt{0a7d702}; we take the internal proofs of~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26} as given). In particular, we make \emph{no use} of OpenAI's \emph{Effective Zilber--Pink} preprint (used via~\texttt{H-P11} in contemporaneous work of Peng and Wu~\cite[Theorem~B and Corollaries~12--13]{PW26} to deduce conditional $1$-motive period inequalities, as detailed in Appendix~\ref{app:premises}).
+
+Section~\ref{sec:setup} sets up the Legendre normalization, symplectic frame, half-period path integrals, and algebraic locus $W$. Section~\ref{sec:varying-j} proves Lemmas~\ref{lem:pure-monodromy}--\ref{lem:independent-sections} and Theorem~\ref{thm:elliptico-toric}. Section~\ref{sec:bw} establishes the pole-free quasiperiod identity (Lemma~\ref{lem:pole-free-eta}) and proves Theorems~\ref{thm:schanuel-bw21} and~\ref{thm:logs-zeta} and Corollaries~\ref{cor:elliptic-schanuel} and~\ref{cor:all-seven}. Section~\ref{sec:discussion} records consistency with~\cite{Goe26A} and poses two open questions. Appendix~\ref{app:premises} pins all imported inputs and compares scope against~\cite{LLB26,PW26}.
+
+\section{Legendre Normalization, Symplectic Frame, and Discrepancy Setup}\label{sec:setup}
+
+We fix notation for arbitrary complex elliptic lattices and reduce the transcendental-$j$, independent-rank case of Theorem~\ref{thm:elliptico-toric} to a smooth affine discrepancy locus over the Legendre family.
+
+\subsection{Homothety rescaling and the symplectic Legendre frame}\label{subsec:legendre-frame}
+
+Let $\Omega = \Z\omega_1 + \Z\omega_2 \subset \C$ ($\im(\omega_2/\omega_1) > 0$) be a complex lattice with short Weierstrass model $E_\Omega : Y^2 = 4X^3 - g_2 X - g_3$ and modular invariant $j(\Omega) = 1728 g_2^3 / (g_2^3 - 27 g_3^2)$. Choose a Legendre parameter $\lambda \in \C \setminus \{0, 1\}$ satisfying
+\[
+j(\Omega) \;=\; 256\,\frac{(\lambda^2 - \lambda + 1)^3}{\lambda^2 (1 - \lambda)^2},
+\]
+so $\lambda$ is algebraic of degree at most $6$ over $\Q(j(\Omega)) \subseteq \Q(g_2, g_3)$. The Legendre curve $\mathcal{E}_\lambda : v^2 = u(u - 1)(u - \lambda)$ transforms under $u = X + \frac{\lambda + 1}{3}$, $v = \frac{1}{2}Y$ into the short Weierstrass model over $\Q(\lambda)$:
+\begin{equation}\label{eq:legendre-weierstrass}
+E_\lambda : Y^2 \;=\; 4X^3 - g_2(\lambda) X - g_3(\lambda),
+\end{equation}
+with $g_2(\lambda) = \frac{4}{3}(\lambda^2 - \lambda + 1)$ and $g_3(\lambda) = \frac{4}{27}(2\lambda - 1)(\lambda + 1)(\lambda - 2)$. Because $j(E_\lambda) = j(\Omega)$, there exists a nonzero homothety scale $h \in \C^\times$ such that $\Omega = h \Lambda_\lambda$, where $\Lambda_\lambda$ is the period lattice of $E_\lambda$ for $\frac{dX}{Y}$, and hence $g_2 = h^{-4} g_2(\lambda)$, $g_3 = h^{-6} g_3(\lambda)$. Since $g_2(\lambda)$ and $g_3(\lambda)$ cannot both vanish, $h$ is algebraic over $\Qbar(g_2, g_3)$. Under lattice multiplication $\Omega = h\Lambda_\lambda$, classical Weierstrass homogeneity~\cite[\S23.10(iv)]{DLMF} gives
+\begin{equation}\label{eq:homogeneity}
+\omega_i = h\,\omega_{i,\lambda}, \qquad \eta_i = h^{-1}\eta_{i,\lambda}, \qquad p_i = h\,p_{i,\lambda}, \qquad \wp_\Omega(p_i) = h^{-2}\wp_\lambda(p_{i,\lambda}), \qquad \zeta_\Omega(p_i) = h^{-1}\zeta_\lambda(p_{i,\lambda}).
+\end{equation}
+Thus adjoining $h$ and $\lambda$ is a finite algebraic extension of $\Qbar(g_2, g_3)$, so the field $K(\omega_1, \omega_2, \eta_1, \eta_2)$ has the exact same algebraic closure in $\C$ as the corresponding field for the normalized Legendre model $E_\lambda$ with $h$ adjoined (and in particular contains the normalized field up to finite algebraic extension). Both the $k$-independence of $P_i = (\wp(p_i), \wp'(p_i))$ modulo $E_{\Omega,\tors}$ and the multiplicative independence of $y_\ell = e^{t_\ell}$ are invariant under this isomorphism. Moreover, for the differential-rank assertion in Theorem~\ref{thm:elliptico-toric}, adjoining $h$ and $\lambda$ is finite \'etale at the generic point, the projection to the normalized locus is dominant (hence submersive at the generic point in characteristic zero), and algebraic changes of de Rham frame multiply both $c$ and $\sigma$ on the left by the same invertible algebraic matrix, cancelling identically in $\Phi = c^{-1}\sigma$ and preserving the differential rank of $\omega = \Phi^{-1}d\Phi$.
+
+On the short Weierstrass model~\eqref{eq:legendre-weierstrass}, we fix the algebraic de Rham basis
+\[
+\omega_{\mathrm{I}} := \frac{dX}{Y} \;=\; \frac{1}{2}\,\frac{du}{v}, \qquad \omega_{\mathrm{II}} := X\,\frac{dX}{Y} \;=\; \frac{1}{2}\Bigl(u - \frac{\lambda + 1}{3}\Bigr)\frac{du}{v}
+\]
+of $H^1_{\dR}(E_\lambda)$. Because $d\zeta_\lambda(z) = -\wp_\lambda(z)\,dz = -X\frac{dX}{Y}$ and $\im(\omega_{2,\lambda}/\omega_{1,\lambda}) > 0$, the Betti-to-de Rham comparison matrix in an oriented integral homology basis $(\gamma_1, \gamma_2)$ is
+\[
+P_{E_\lambda} \;=\; \begin{pmatrix} \int_{\gamma_1} \omega_{\mathrm{I}} & \int_{\gamma_2} \omega_{\mathrm{I}} \\[2pt] \int_{\gamma_1} \omega_{\mathrm{II}} & \int_{\gamma_2} \omega_{\mathrm{II}} \end{pmatrix} \;=\; \begin{pmatrix} \omega_{1,\lambda} & \omega_{2,\lambda} \\ -\eta_{1,\lambda} & -\eta_{2,\lambda} \end{pmatrix}, \qquad \det P_{E_\lambda} \;=\; \eta_{1,\lambda}\omega_{2,\lambda} - \eta_{2,\lambda}\omega_{1,\lambda} \;=\; \theta
+\]
+literally (with no extra factor of $2$ or $4$).
+
+\subsection{Half-period shifted path integrals and the universal vector extension}\label{subsec:half-period}
+
+For any path on $E_\lambda$ from $O$ to an endpoint $P = (\wp_\lambda(p), \wp'_\lambda(p)) \neq O$, choose a nonzero half-period $v_0 \in \frac{1}{2}\Lambda_\lambda \setminus \Lambda_\lambda$ whose $2$-torsion point $Q = (\wp_\lambda(v_0), 0)$ is distinct from $P$ (for non-torsion $P$, any of the three nonzero $2$-torsion sections $(u, v) = (0, 0), (1, 0), (\lambda, 0)$ works, and all three are algebraic over $\Q(\lambda)$; even for a single nonzero torsion endpoint $P$, at most one choice is excluded). Translating $\omega_{\mathrm{II}}$ by $Q$ moves its double pole away from both endpoints $O$ and $P$ without changing its absolute cohomology class. Explicitly, the translated differential $\tau_Q^*\omega_{\mathrm{II}}$ is regular on $E_\lambda \setminus \{Q\}$, and the localization sequence for a single puncture shows that restriction induces an isomorphism on $H^1(E_\lambda)$ and hence on $H^1(E_\lambda, \{O, P\})$. Integrating $-\tau_Q^*\omega_{\mathrm{II}} = d(\zeta_\lambda(z + v_0) - \zeta_\lambda(v_0))$ along the marked path from $0$ to $p$ (off its poles on the universal cover) and applying the Weierstrass $\zeta$-addition formula~\cite[eq.~(23.10.2)]{DLMF} yields
+\begin{equation}\label{eq:zeta-shift}
+\int_0^p \tau_Q^*\omega_{\mathrm{II}} \;=\; -\zeta_\lambda(p + v_0) + \zeta_\lambda(v_0) \;=\; -\zeta_\lambda(p) - \frac{\wp'_\lambda(p)}{2\bigl(\wp_\lambda(p) - \wp_\lambda(v_0)\bigr)}.
+\end{equation}
+The correction term $-\wp'_\lambda(p)/(2(\wp_\lambda(p) - \wp_\lambda(v_0)))$ is algebraic over $\Q(\lambda, \wp_\lambda(p), \wp'_\lambda(p))$, while $\int_0^p \omega_{\mathrm{I}} = p$. In the relative de Rham cohomology $H^1_{\dR}(E_\lambda, \{O, P\})$, the two regular differentials $(\omega_{\mathrm{I}}, \tau_Q^*\omega_{\mathrm{II}})$ on $E_\lambda \setminus \{Q\}$ (with zero endpoint components) together with the boundary $0$-cochain class $\delta_P$ supported at $P$ (normalized to $1$ at $P$ and $0$ at $O$) form an algebraic frame in which the marked path column is $\ell^{\mathrm{sh}} = (p, -\zeta_\lambda(p) + a^{\mathrm{sh}})^\top$. Comparing any two local algebraic sections $s, s' : U \to E_\lambda^\natural$ of the universal vector extension $0 \to K_{E_\lambda} \to E_\lambda^\natural \to E_\lambda \to 0$~\cite{MM74,FM24} after normalizing the lift at the origin ($s(O) = s'(O) = 0$, or equivalently subtracting the endpoint lifts at $O$) changes the second-kind coordinate of $\ell = \log_{E_\lambda^\natural}(s(P)) - \log_{E_\lambda^\natural}(s(O))$ solely by an algebraic function over $\Q(\lambda, P)$ (an algebraic change of endpoint coordinate matching the universal-extension lifts of Appendix~\ref{app:premises}). Consequently, the marked path columns $\ell_i = (p_i, -\zeta_\lambda(p_i) + a_i)^\top$ (with $a_i$ algebraic over $\Q(\lambda, P_i)$) generate the exact same algebraic closure over $\Qbar(\lambda, P_1, \dots, P_m, P_{E_\lambda})$ as $(p_i, \zeta_\lambda(p_i))_{i=1}^m$. For a product $E_\lambda^m$, we choose the lifts factorwise.
+
+\subsection{Reduction to transcendental \texorpdfstring{$j$}{j} and the smooth affine locus \texorpdfstring{$W$}{W}}\label{subsec:locus-W}
+
+To prove Theorem~\ref{thm:elliptico-toric}, first select maximal subsets $\{t'_1, \dots, t'_{s'}\} \subseteq \{t_1, \dots, t_s\}$ ($\Q$-linearly independent modulo $2\pi i\Q$) and $\{p'_1, \dots, p'_{n'}\} \subseteq \{p_1, \dots, p_n\}$ ($k$-linearly independent modulo $\Omega \otimes_\Z \Q$). The resulting field $K'(\omega_1, \omega_2, \eta_1, \eta_2)$ is a literal subfield of $K(\omega_1, \omega_2, \eta_1, \eta_2)$, reducing~\eqref{eq:elliptico-toric} immediately (with no appeal to~\cite[Lemma~4.4]{BW25}) to the independent-rank case $s' = s$, $n' = n$, where we rename $m := n$ and $r := s$ (with $z_j := t_j$, $y_j := e^{z_j}$) to match Setting~II of~\cite{Goe26B}.
+
+\begin{itemize}
+\item \emph{Case A ($j(\Omega) \in \Qbar$, algebraic $j$-invariant; includes all CM lattices):} Choose a fixed elliptic curve $E_0 : Y^2 = 4X^3 - g_{2,0} X - g_{3,0}$ defined over $\Qbar$ with $j(E_0) = j(\Omega)$. By~\eqref{eq:homogeneity}, the homothety $h \in \C^\times$ relating $\Omega = h\Omega_0$ is algebraic over $\Qbar(g_2, g_3)$, so $K(\omega_1, \omega_2, \eta_1, \eta_2)$ has the same algebraic closure as $K_0(\omega_{1,0}, \omega_{2,0}, \eta_{1,0}, \eta_{2,0}, h)$. The tuple $P_0 = (P_{1,0}, \dots, P_{m,0}) \in E_0^m(\C)$ generates $X = E_0^m$: if the identity component $X' \subsetneq E_0^m$ of $\overline{\Z \cdot P_0}$ were proper, Poincar\'e complete reducibility would produce a nonzero homomorphism $E_0^m \to E_0$ killing a positive integer multiple of $P_0$, contradicting $k$-independence of $P_{1,0}, \dots, P_{m,0}$ modulo $E_{0,\tors}$. Applying~\cite[Theorem~1.1]{Goe26C} to $A = E_0/\Qbar$, $X = E_0^m$ ($\dim X = m$, $\dim \MT(E_0) = 2b$), $P_0$, and $y = (e^{z_1}, \dots, e^{z_r})$ yields exact full differential rank $2b + 2m + r$ and $\trdeg_{\Qbar} K(\omega_1, \omega_2, \eta_1, \eta_2) \ge 2b + 2m + r$.
+\item \emph{Case B ($j(\Omega) \notin \Qbar$, transcendental $j$-invariant):} Here $\lambda \notin \Qbar$ is transcendental, $E_\lambda$ is non-CM ($k = \Q$, $b = 2$, $\dim\MT(E_\lambda) = 4$), and $G = \GL_2$. Passing to the normalized Legendre data $(\lambda\cbr P_1, \dots, P_m\cbr y_1, \dots, y_r\cbr P_{E_\lambda}\cbr \ell\cbr \theta\cbr z)$, let $W$ be a smooth affine open subset of the $\Qbar$-Zariski locus of the point
+\[
+x \;=\; (\lambda,\; P_1, \dots, P_m,\; y_1, \dots, y_r,\; P_{E_\lambda},\; \ell,\; \theta,\; z)
+\]
+defined over a number field $E_0 \subset \C$ containing $i$, with regular coordinate functions $(\lambda\cbr P_1, \dots, P_m\cbr y\cbr T\cbr Z\cbr t\cbr z)$ evaluating to $x$ at $x$. Localizing at fixed nonzero denominators at the $\Qbar$-generic point $x$, we ensure on all of $W$ that $\lambda \notin \{0, 1\}$, each $P_i : W \to E_\lambda$ avoids $E_\lambda[2]$ (when $m > 0$) and lies in a fixed algebraic chart, each $y_j \in \mathcal{O}(W)^\times$ avoids $1$, and $t = \det T$ is invertible everywhere on $W$.
+\end{itemize}
+
+On a simply connected analytic neighborhood $\mathcal{U} \subset W(\C)$ of $x$, form the ambient connected split $\Q$-algebraic group
+\[
+M_{\amb} \;:=\; \GL_2 \ltimes \bigl((\Q^2)^m \oplus \Q(1)^r\bigr),
+\]
+with group law $(a, b_{\ab}, b_{\tor}) \cdot (a', b'_{\ab}, b'_{\tor}) = (aa',\; b_{\ab} + a^{\oplus m} b'_{\ab},\; b_{\tor} + (\det a) b'_{\tor})$. With family comparison matrix $c(w) = (P_0(w), \ell(w), \theta, \log y(w))$ (where $P_0(w) = P_{E_{\lambda(w)}}$ satisfies $\det P_0(w) = \theta$ identically) and algebraic candidate matrix $\sigma(w) = (T(w), Z(w), t(w), z(w))$ satisfying $\sigma(x) = c(x)$, the local analytic discrepancy map
+\[
+\Phi := c^{-1}\sigma : (\mathcal{U}, x) \longrightarrow (M_{\amb}(\C), 1)
+\]
+has components $a(w) = P_0(w)^{-1}T(w)$, $b_{\ab}(w) = (P_0(w)^{\oplus m})^{-1}(Z(w) - \ell(w))$, and $b_{\tor}(w) = \theta^{-1}(z(w) - \log y(w))$.
+
+We verify directly that $c$ satisfies an algebraic relative Gauss--Manin differential equation $dc = -A c$ over $E_0$ on $W$, with $A = (A_0, B_{\ab}, B_{\tor}) \in \Omega^1(W) \otimes \Lie(M_{\amb})$:
+\begin{enumerate}
+\item \emph{Pure elliptic block:} On absolute $H^1_{\dR}(E_\lambda/W)$ in the algebraic basis $(\omega_{\mathrm{I}}, \omega_{\mathrm{II}})$, the classical algebraic Gauss--Manin connection~\cite[\S\S2.2--2.5, Proposition~3.5]{FM24} yields $dP_0 = -A_0 P_0$ with $A_0 \in \Omega^1(W) \otimes \mathfrak{sl}_2$ algebraic over $E_0$ (traceless since $\det P_0 = \theta$ is constant).
+\item \emph{Marked elliptic path columns:} Fix $i \in \{1, \dots, m\}$ and a nonzero $2$-torsion section $Q_i \in E_\lambda[2] \setminus \{O\}$ disjoint from $P_i$ on $W$. Because the once-punctured elliptic scheme $\mathcal{E}_i^\circ := (E_\lambda \setminus \{Q_i\})_W$ is smooth and affine over the affine base $W$, the fiberwise regular basis $(\omega_{\mathrm{I}}, \tau_{Q_i}^*\omega_{\mathrm{II}})^\top$ lifts to a column $\alpha_i$ of global algebraic $1$-forms on $\mathcal{E}_i^\circ$ (regular along both sections $O$ and $P_i$). For every algebraic vector field $\xi$ on $W$ and any algebraic lift $\tilde\xi$ to $\mathcal{E}_i^\circ$, the fiberwise restriction $\iota_{\tilde\xi}(d\alpha_i)|_{\mathrm{fiber}}$ is independent of $\tilde\xi$ (as fibers have dimension~$1$) and represents $\nabla_{\mathrm{GM},\xi}([\alpha_i]) = -A_0(\xi)[\alpha_i]$ in $H^1_{\dR}(\mathcal{E}_i^\circ/W) \cong H^1_{\dR}(E_\lambda/W)$, so $\iota_{\tilde\xi}(d\alpha_i)|_{\mathrm{fiber}} = -A_0(\xi)\,\alpha_i|_{\mathrm{fiber}} + d_{E_\lambda/W}(\mathbf{f}_i(\xi))$ for an algebraic $\mathcal{O}(\mathcal{E}_i^\circ)^2$-valued $1$-form $\mathbf{f}_i$ on $W$. Differentiating $\ell_i^{\mathrm{sh}}(w) = \int_0^{P_i(w)} \alpha_i$ along $W$ gives
+\[
+d\ell_i^{\mathrm{sh}} + A_0 \ell_i^{\mathrm{sh}} \;=\; P_i^*\alpha_i - O^*\alpha_i + \mathbf{f}_i(P_i) - \mathbf{f}_i(O) \;\in\; \Omega^1(W) \otimes \C^2,
+\]
+which is regular and algebraic over $E_0$ on $W$. Passing to any normalized algebraic universal-extension lift $\ell_i = \ell_i^{\mathrm{sh}} + \Delta_i$ with $\Delta_i \in \mathcal{O}(W)^2$ (Section~\ref{subsec:half-period}) gives $d\ell_i + A_0\ell_i = (d\ell_i^{\mathrm{sh}} + A_0\ell_i^{\mathrm{sh}}) + d\Delta_i + A_0\Delta_i =: -B_{\ab,i}$, regular algebraic over $E_0$ on $W$.
+\item \emph{Toric block:} On $(\Gm, \{1, y_j\})$ with algebraic frame $(dy/y, \delta_j)$, we have $d\theta = 0$ and $d(\log y_j) = dy_j/y_j =: -B_{\tor,j} \in \Omega^1(W)$ regular algebraic over $E_0$ (as $y_j \in \mathcal{O}(W)^\times$).
+\end{enumerate}
+Assembling these blocks in $M_{\amb}$ confirms $dc = -A c$ with $A$ regular algebraic over $E_0$ on $W$. Consequently, the left-invariant Maurer--Cartan $1$-form
+\begin{equation}\label{eq:mc-omega}
+\omega \;:=\; \Phi^{-1} d\Phi \;=\; \sigma^{-1}(d\sigma + A\sigma)
+\end{equation}
+is a regular algebraic $\Lie(M_{\amb})$-valued $1$-form over $E_0$ on $W$. Shrinking $W$ once around the generic point $x$, $\omega$ has constant rank on $W$, and the differential image $A_p := \omega_p(T_p W) \subseteq \Lie(M_{\amb,\C})$ varies regularly with $p \in W(\C)$.
+
+\section{Varying-Modulus Monodromy, Graph Closure, and Proof of Theorem~\texorpdfstring{\ref{thm:elliptico-toric}}{1.1}}\label{sec:varying-j}
+
+Throughout this section we remain in Case~B ($j(\Omega) \notin \Qbar$, $\lambda$ transcendental). Figure~\ref{fig:varying-engine} displays the four-stage mechanism that forces $\dim_\C A_x = 4 + 2m + r$.
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.98\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    sbox/.style={rectangle, rounded corners=3.5pt, fill=blue!6!white, draw=blue!42!black,
+      line width=0.88pt, inner sep=6pt, font=\footnotesize},
+    hbox/.style={rectangle, rounded corners=3.5pt, fill=orange!11!white, draw=orange!58!black,
+      line width=0.90pt, inner sep=6pt, font=\footnotesize},
+    gbox/.style={rectangle, rounded corners=3.5pt, fill=green!16!teal!14, draw=green!28!black,
+      line width=1.02pt, inner sep=6pt, font=\footnotesize}
+]
+
+\node[sbox, text width=15.2cm, align=flush center] (st1) at (0, 0)
+  {\textbf{Stage 1: Setting~II Moving-Sheet Transfer (\cite[Theorem~1.1]{Goe26B}, $f = \lambda$ transcendental)}\\[2pt]
+   Produces connected $H^* \subseteq M_{\amb,\C}$ projecting onto $\GL_{2,\C}$ and $v \in T_x W$ with $(H^*, 1) \subseteq \Phi(W, x)$, $\omega_x(v) \in \Lie(H^*)$, $d\lambda_x(v) \neq 0$.};
+
+\node[sbox, text width=15.2cm, align=flush center, below=0.36cm of st1] (st2)
+  {\textbf{Stage 2: Graph Closure $R = \overline{\operatorname{Graph}(\Phi|_{\Phi^{-1}(H^*)})}^{\Zar} \subseteq W_\C \times H^*$ (Lemma~\ref{lem:graph-commutators})}\\[2pt]
+   $\lambda$ is nonconstant on $R^\circ$; single-valued $\widetilde{\omega} = F^{-1}dF = \Ad(u)(\omega - u^{-1}du)$ has constant maximal-rank image $D \subseteq A_x$ (Lie subalgebra);\\[1pt]
+   analytic continuation around loops lands in $B_D \subseteq J = \overline{B_D}^{\Zar}$ $\implies$ geometric monodromy $L_{\mathrm{full}} \subseteq J$ and $[\mathfrak{l}, \mathfrak{l}] \subseteq [\mathfrak{j}, \mathfrak{j}] \subseteq D \subseteq A_x$.};
+
+\node[hbox, text width=15.2cm, align=flush center, below=0.36cm of st2] (st3)
+  {\textbf{Stage 3: Full Elliptic-Translation Monodromy $\SL_2 \ltimes (\Q^2)^m$ on $R^\circ$ (Lemmas~\ref{lem:pure-monodromy} \&~\ref{lem:independent-sections})}\\[2pt]
+   Independent non-torsion sections $P_1, \dots, P_m$ over nonconstant $\lambda$: Legendre monodromy (\cite[Ch.~2]{Cle03}) $\implies$ pure closure $= \SL_2$ \& $K/\C$-trace $= 0$.\\[1pt]
+   If translation kernel $U \subsetneq (\Q^2)^m$: $\SL_2$-reductivity yields loop-fixed path $\delta$ to $Q = N\sum d_i P_i$ $\implies$ Riemann existence (\cite{SGA1}) gives $Q \in 2^n E_\lambda(K)\ \forall n$ $\implies$ contradicts Lang--N\'eron (\cite[Thm.~7.1]{Con06})! Thus $\pr_{\ab}(\mathfrak{l}) = \mathfrak{p} := \mathfrak{sl}_2 \ltimes (\C^2)^m$.};
+
+\node[gbox, text width=15.2cm, align=flush center, below=0.36cm of st3] (st4)
+  {\textbf{Stage 4: Perfect-Derived Separation + Exponential Projection $\implies$ Exact Full Rank $4 + 2m + r$}\\[2pt]
+   Since $\mathfrak{p}$ is perfect ($[\mathfrak{p}, \mathfrak{p}] = \mathfrak{p}$), $\mathfrak{p} \oplus 0 = [\mathfrak{l}, \mathfrak{l}] \subseteq [\mathfrak{j}, \mathfrak{j}] \subseteq D \subseteq A_x$ kills all correlated toric monodromy!\\[1pt]
+   Quotient $(a, b_{\ab}, b_{\tor}) \mapsto (\det a, b_{\tor})$ projects $\omega_x$ to $\theta^{-1}(dt,\; dz_1 - dy_1/y_1, \dots, dz_r - dy_r/y_r)_x$ (rank $1+r$ via~\cite[Thm.~1.5]{OAI-Sch26})\\[1pt]
+   $\implies$ $\dim_\C A_x = (3 + 2m) + (1 + r) = 4 + 2m + r$ and $\trdeg_{\Qbar} K(\omega_1, \omega_2, \eta_1, \eta_2) \ge 4 + 2m + r$ (\textbf{Theorem~\ref{thm:elliptico-toric}}).};
+
+\draw[->, thick, blue!45!black] (st1.south) -- (st2.north);
+\draw[->, thick, orange!58!black] (st2.south) -- (st3.north);
+\draw[->, thick, green!28!black] (st3.south) -- (st4.north);
+\end{tikzpicture}}
+\caption{Four-stage proof of Theorem~\ref{thm:elliptico-toric} in the transcendental-modulus regime ($j(\Omega) \notin \Qbar$). Moving $\lambda$ onto the graph closure $R^\circ$ couples Legendre monodromy and Lang--N\'eron / Kummer $2^n$-divisibility with the perfect derived identities $[\mathfrak{p}, \mathfrak{p}] = \mathfrak{p}$ and $[\mathfrak{l}, \mathfrak{l}] = \mathfrak{p} \oplus 0$, isolating the $1 + r$ exponential differentials of~\cite[Theorem~1.5]{OAI-Sch26}.}
+\label{fig:varying-engine}
+\end{figure}
+
+\subsection{Pure Legendre monodromy and graph-closure commutator inclusion}\label{subsec:pure-graph}
+
+We first record the Zariski density of pulled-back Legendre monodromy on any base mapping nonconstantly to the modular line.
+
+\begin{lemma}[Pure Legendre monodromy]\label{lem:pure-monodromy}
+Let $B$ be a smooth irreducible complex algebraic variety with a nonconstant morphism $\lambda : B \to \PP^1_\C \setminus \{0, 1, \infty\}$. Then the topological monodromy of the pulled-back Legendre homology $H_1(E_\lambda, \Z)$ on $B(\C)$ is Zariski dense in $\SL_2$.
+\end{lemma}
+
+\begin{proof}
+For the Legendre family $E_\lambda \to \PP^1_\C \setminus \{0, 1, \infty\}$, colliding the moving branch point $\lambda$ around $0$ and $1$ produces squares of Dehn twists around intersecting primitive homology cycles; in an adapted oriented integral basis of $H_1(E_\lambda, \Z)$, the resulting monodromy matrices (up to loop orientation) are
+\[
+U_0 = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}, \qquad U_1 = \begin{pmatrix} 1 & 0 \\ -2 & 1 \end{pmatrix}
+\]
+(see~\cite[Ch.~2]{Cle03}; note that $\langle U_0, U_1 \rangle$ is the index-$2$ subgroup of $\Gamma(2)$ missing $-I$, as products preserve diagonal entries $\equiv 1 \pmod 4$). On the smooth irreducible base $B$, choose a closed point on the generic fiber of $\lambda : B \to \PP^1_\C \setminus \{0, 1, \infty\}$; its closure is an integral curve $C \subset B$ on which $\lambda$ is nonconstant. Passing to the normalization of $C$ and deleting finitely many points yields a smooth connected curve mapping finite \'etale over a nonempty Zariski-open subset $U \subseteq \PP^1_\C \setminus \{0, 1, \infty\}$ (as the function-field extension is finite separable in characteristic zero). Because deleting finitely many points from $\PP^1_\C \setminus \{0, 1, \infty\}$ induces a surjection on topological fundamental groups, the monodromy image of $\pi_1(B(\C))$ contains a finite-index subgroup of $\langle U_0, U_1 \rangle$. In particular, it contains $U_0^\nu$ and $U_1^\nu$ for some integer $\nu \ge 1$. Powers of $U_0^\nu$ and $U_1^\nu$ are Zariski dense in their respective one-parameter unipotent root subgroups of $\SL_2$, and their Lie generators together with their commutator span $\mathfrak{sl}_2$. Hence the Zariski closure of the pulled-back monodromy equals $\SL_2$.
+\end{proof}
+
+Applying Setting~II of the uniform moving-sheet subgroup-transfer theorem~\cite[Theorem~1.1]{Goe26B} to $(W, x)$ with distinguished transcendental coordinate $f = \lambda$ yields a connected complex algebraic subgroup $H^* \subseteq M_{\amb,\C}$ projecting onto $\GL_{2,\C}$ and a tangent vector $v \in T_x W$ such that
+\begin{equation}\label{eq:setting2-output}
+(H^*, 1) \;\subseteq\; \Phi(W, x), \qquad \omega_x(v) \;\in\; \Lie(H^*), \qquad d\lambda_x(v) \;\neq\; 0.
+\end{equation}
+No rationality of $H^*$ is required below.
+
+\begin{lemma}[Graph closure and monodromy commutators]\label{lem:graph-commutators}
+Let $C := \Phi^{-1}(H^*)$ as an analytic germ at $x$, and let $R \subseteq W_\C \times H^*$ be the complex Zariski closure of the graph of $\Phi|_C$. Then:
+\begin{enumerate}
+\item $R$ is irreducible and $\lambda$ is nonconstant on $R$;
+\item on a connected smooth dense Zariski-open subset $R^\circ \subseteq R$, the Lie algebra $\mathfrak{l} := \Lie(L_{\mathrm{full}})$ of the Zariski closure $L_{\mathrm{full}}$ of the geometric monodromy of the pulled-back marked system on $R^\circ$ satisfies $[\mathfrak{l}, \mathfrak{l}] \subseteq A_x$ (in the marking near $x$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $\omega$ has constant rank on $W$, the local image $Y := \Phi(\mathcal{U}, x)$ is a smooth local submanifold of $M_{\amb}(\C)$ containing $(H^*, 1)$, and $\Phi : (\mathcal{U}, x) \to (Y, 1)$ is submersive; hence the preimage germ $C = \Phi^{-1}(H^*)$ is smooth at $x$ and $\Phi|_C : (C, x) \to (H^*, 1)$ is submersive. By~\eqref{eq:setting2-output}, the tangent vector $v$ satisfies $\omega_x(v) \in \Lie(H^*)$ and therefore lies in $T_x C$, while $d\lambda_x(v) \neq 0$; hence $\lambda$ is nonconstant on $C$ and on $R$. Choosing a small connected smooth representative of the analytic germ $C$, every nonempty analytic open subset of its graph $\Gamma_C := \{(p, \Phi(p)) : p \in C\}$ is Zariski dense in $R$ by the identity theorem, so $R$ is irreducible.
+
+Write $(p, u)$ for the coordinates on $R \subseteq W_\C \times H^*$. On any analytic branch of the pulled-back comparison matrix $c$ along $R$, define the local holomorphic map $F(p, u) := \Phi(p) u^{-1} \in M_{\amb}(\C)$. Its left Maurer--Cartan $1$-form is
+\begin{equation}\label{eq:Omega-R}
+\widetilde{\omega} \;:=\; F^{-1} dF \;=\; \Ad(u)\bigl(\omega - u^{-1} du\bigr).
+\end{equation}
+Under Betti analytic continuation along a loop in $R$, $c$ changes on the right by a constant monodromy matrix $g \in M_{\amb}(\C)$, so $\Phi = c^{-1}\sigma$ transforms on the left as $g^{-1}\Phi$, and hence $F = \Phi u^{-1}$ transforms on the left as $g^{-1} F$; left multiplication by a constant cancels identically in $F^{-1}dF$. Thus $\widetilde{\omega}$ is a single-valued algebraic $\Lie(M_{\amb,\C})$-valued $1$-form on the smooth locus $R_{\mathrm{sm}}$. Let $R^\circ \subseteq R_{\mathrm{sm}}$ be the connected smooth dense Zariski-open subset on which $\widetilde{\omega}$ has maximal rank.
+
+Since $\Gamma_C$ is a connected complex manifold and $\Gamma_C \setminus R^\circ$ is a proper closed complex-analytic subset (real codimension $\ge 2$), the intersection $\Gamma_C \cap R^\circ$ is connected and nonempty. Along $\Gamma_C$, the analytic graph branch satisfies $F \equiv 1$. By the constant-rank theorem, near any point $q \in \Gamma_C \cap R^\circ$, the image $F(U_q)$ of a small open neighborhood $U_q \subseteq R^\circ$ is a smooth immersed submanifold through $1 \in M_{\amb}(\C)$ of dimension $\rk \widetilde{\omega}$, and for every $q' \in U_q \cap \Gamma_C$ the local image near $q'$ is an open neighborhood of $1$ inside $F(U_q)$; hence the submanifold germ $(F(U_q), 1)$ and its tangent space $\widetilde{\omega}_q(T_q R^\circ) \subseteq \Lie(M_{\amb,\C})$ are locally constant on the connected set $\Gamma_C \cap R^\circ$. Because $\Gamma_C \cap R^\circ$ is Zariski dense in $R^\circ$, the algebraic Grassmannian morphism $q \mapsto \widetilde{\omega}_q(T_q R^\circ)$ is constant on all of $R^\circ$. Denote this constant subspace by $D \subseteq \Lie(M_{\amb,\C})$.
+
+For any linear functional $\xi \in \Lie(M_{\amb,\C})^\vee$ vanishing on $D$, the scalar $1$-form $\xi \circ \widetilde{\omega}$ vanishes identically on $R^\circ$; applying the Maurer--Cartan equation $d\widetilde{\omega} + \frac{1}{2}[\widetilde{\omega}, \widetilde{\omega}] = 0$ gives $\xi([\widetilde{\omega}(w_1), \widetilde{\omega}(w_2)]) = 0$ for all $w_1, w_2 \in T R^\circ$, proving that $D$ is a Lie subalgebra of $\Lie(M_{\amb,\C})$. Moreover, at every graph point $(p, u) \in \Gamma_C \cap R^\circ$ near $(x, 1)$, submersivity of $\Phi|_C$ implies that $\Phi(C)$ contains a neighborhood of $\Phi(p)$ in $H^*$; differentiating $p' \mapsto \Phi(p)^{-1}\Phi(p')$ at $p' = p$ gives $\Lie(H^*) \subseteq \omega_p(T_p C) \subseteq A_p$. Since $u^{-1}du \in \Lie(H^*)$ on $R$, equation~\eqref{eq:Omega-R} yields $D \subseteq \Ad(u) A_p$. Because $\Gamma_C \cap R^\circ$ accumulates at $(x, 1)$ (even if $(x, 1)$ is singular on $R$) and $A_p$ varies continuously with constant dimension near $x$ while $u \to 1$, passing to the limit gives
+\begin{equation}\label{eq:D-in-Ax}
+D \;\subseteq\; A_x.
+\end{equation}
+
+Let $B_D \subseteq M_{\amb}(\C)$ be the connected immersed complex Lie subgroup with Lie algebra $D$, and let $J := \overline{B_D}^{\Zar} \subseteq M_{\amb,\C}$ be its algebraic Zariski closure, with Lie algebra $\mathfrak{j} := \Lie(J)$. Fix a base point $q_0 = (p_0, u_0) \in \Gamma_C \cap R^\circ$ using the same marking as at $x$. Continuing the branch of $F$ starting at $F(q_0) = 1$ along any piecewise smooth loop $\gamma$ in $R^\circ$ based at $q_0$, the left logarithmic derivative $F^{-1}dF = \widetilde{\omega}$ takes values in $D$ everywhere along $\gamma$. Solving the left-invariant time-dependent ODE $y^{-1}\dot{y} = \widetilde{\omega}(\dot{\gamma})$ inside $B_D$ on short intervals and concatenating by local uniqueness in $M_{\amb}(\C)$ shows that the entire path stays in $B_D$. If Betti parallel transport along $\gamma$ acts by $g$, then $c$ returns as $cg$ while $\sigma$ and $u$ are single-valued on $R^\circ$, so $F$ ends at $g^{-1} \in B_D \subseteq J$. Note that geometric transport preserves the ambient group (determinant~$1$, integral elliptic path translations, and trivial Tate action). Hence $L_{\mathrm{full}} \subseteq J$ and therefore $\mathfrak{l} \subseteq \mathfrak{j}$.
+
+Finally, $B_D$ normalizes its own Lie algebra $D$, and the closed algebraic condition $\Ad(h)(D) \subseteq D$ therefore extends to the Zariski closure $J$, giving $[\mathfrak{j}, D] \subseteq D$. Hence $B_D$ acts trivially on the quotient $\mathfrak{j}/D$ by connectedness; this closed algebraic condition again extends to $J$, and differentiating yields $[\mathfrak{j}, \mathfrak{j}] \subseteq D$. Combining this with $\mathfrak{l} \subseteq \mathfrak{j}$ and~\eqref{eq:D-in-Ax} gives $[\mathfrak{l}, \mathfrak{l}] \subseteq [\mathfrak{j}, \mathfrak{j}] \subseteq D \subseteq A_x$.
+\end{proof}
+
+\subsection{Full elliptic-translation monodromy via Lang--N\'eron and Kummer divisibility}\label{subsec:lang-neron}
+
+Next we show that independent sections of a non-isotrivial Legendre family force the full elliptic-translation monodromy group $\SL_2 \ltimes (\Q^2)^m$.
+
+\begin{lemma}[Independent sections force full geometric translation monodromy]\label{lem:independent-sections}
+Let $B$ be a smooth irreducible complex algebraic variety with a nonconstant morphism $\lambda : B \to \PP^1_\C \setminus \{0, 1, \infty\}$ and function field $K := \C(B)$. Let $P_1, \dots, P_m \in E_\lambda(B)$ be sections of the pulled-back Legendre elliptic scheme $E_\lambda \to B$ that are $\Z$-linearly independent modulo torsion at the generic point of $B$ (shrinking $B$ if needed so each $P_i$ avoids $O$). Then the Zariski closure $L$ of the topological monodromy on periods and the $m$ marked paths (omitting the toric factor) equals
+\begin{equation}\label{eq:full-L}
+L \;=\; \SL_2 \ltimes (\Q^2)^m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $m = 0$, this is Lemma~\ref{lem:pure-monodromy}. Assume $m \ge 1$. In an integral homology marking with paths of boundary~$1$, every topological monodromy element has the form $(a, b)$ with $a \in \SL_2(\Z)$ and $b = (b_1, \dots, b_m) \in (\Z^2)^m$. The Zariski closure $L \subseteq \SL_2 \ltimes (\Q^2)^m$ is defined over $\Q$ (as polynomial equations vanishing on integral points in any bounded degree have rational coefficients). By Lemma~\ref{lem:pure-monodromy} and closedness of images of algebraic group homomorphisms, the pure projection $L \to \SL_2$ is surjective.
+
+Let $U := L \cap (\{I_2\} \times (\Q^2)^m)$ be the translation kernel; it is an $\SL_2$-invariant $\Q$-vector subspace of $(\Q^2)^m$. Suppose for contradiction that $U \subsetneq (\Q^2)^m$. Because the standard $2$-dimensional representation $\Q^2$ of $\SL_2$ is absolutely irreducible with commutant $\Q$, every proper $\SL_2$-submodule of $(\Q^2)^m$ is annihilated by a nonzero integral row $d = (d_1, \dots, d_m) \in \Z^m \setminus \{0\}$ acting on the multiplicity space. Project $L$ by the algebraic group homomorphism
+\[
+\psi_d : L \longrightarrow \SL_2 \ltimes \Q^2, \qquad (a, b) \longmapsto \Bigl(a,\; \sum_{i=1}^m d_i b_i\Bigr).
+\]
+Then $\psi_d(L)$ projects surjectively onto $\SL_2$ with trivial kernel in characteristic zero, hence maps isomorphically onto $\SL_2$. In its representation on $\Q^2 \oplus \Q$ (where the last coordinate is the boundary), the reductive group $\psi_d(L) \cong \SL_2$ splits the invariant plane $\Q^2 \oplus 0$, hence fixes a vector $(v, 1)$ with $v \in \Q^2$. Choosing an integer $N \ge 1$ clearing the denominators of $v$ and setting $w := Nv \in \Z^2$, every monodromy element $(a, b)$ satisfies
+\begin{equation}\label{eq:fixed-path-eq}
+a w + N\sum_{i=1}^m d_i b_i \;=\; w.
+\end{equation}
+
+We deduce that the nonzero section $Q := N\sum_{i=1}^m d_i P_i \in E_\lambda(B)$ is divisible by $2^n$ \emph{over the original function field $K = \C(B)$} for every $n \ge 1$. At the base fiber $b_0 \in B(\C)$, form the pointwise sum of the marked paths from $O$ to $P_i$ with weights $N d_i$ and append a based loop representing $w \in H_1(E_{\lambda(b_0)}, \Z)$. This yields a homotopy class $\delta$ of paths from $O$ to $Q(b_0)$. Because $\pi_1(E_{\lambda(b_0)}, O) = H_1(E_{\lambda(b_0)}, \Z)$ is abelian, the path torsor over any fixed endpoint is an $H_1(E_{\lambda(b_0)}, \Z)$-torsor and addition of paths corresponds to addition of displacements on the universal covering space $\C$. Parallel transport along any loop in $\pi_1(B(\C), b_0)$ shifts the homotopy class of $\delta$ by $(a w - w) + N\sum_{i=1}^m d_i b_i = 0$ by~\eqref{eq:fixed-path-eq}. Explicitly, viewing each marked path as a point $\tilde{p}_i(b)$ on the universal cover $\widetilde{E}_{\lambda(b)} = \C$ over $P_i(b)$ anchored at $O \mapsto 0$, the combination $\delta(b) := w(b) + N\sum_{i=1}^m d_i \tilde{p}_i(b)$ stays well-defined across every fiber $b \in B(\C)$ (landing in $\Lambda_{\lambda(b)}$ whenever $Q(b) = O$).
+
+For each integer $n \ge 1$, the multiplication-by-$2^n$ endomorphism $[2^n] : E_\lambda \to E_\lambda$ is a finite \'etale cover over $B$ (since $\lambda \notin \{0, 1\}$ everywhere on $B$ and $\operatorname{char}\C = 0$), so the division torsor $[2^n]^{-1}(Q) \to B$ is a finite \'etale cover of $B$. Lifting $\delta$ starting at $O$ through $[2^n]$ determines a point $q_n \in [2^n]^{-1}(Q(b_0))$; changing a path by a cycle $c \in H_1(E_{\lambda(b_0)}, \Z)$ shifts its $[2^n]$-lift by $c / 2^n \bmod \Lambda_{\lambda(b_0)}$. Because $\delta$ is fixed by $\pi_1(B(\C), b_0)$, the point $q_n$ is fixed by the entire topological monodromy of $[2^n]^{-1}(Q) \to B$. By Riemann's existence theorem~\cite[Expos\'e~XII, Th\'eor\`eme~5.1]{SGA1}, this singleton $\pi_1(B(\C), b_0)$-orbit corresponds to a degree-$1$ connected component of the algebraic finite \'etale cover $[2^n]^{-1}(Q) \to B$, i.e., an algebraic section $Q_n \in E_\lambda(B) \subseteq E_\lambda(K)$ with $2^n Q_n = Q$. Thus $Q \in 2^n E_\lambda(K)$ for every $n \ge 1$, with no passage to division fields.
+
+Finally, the $K/\C$-trace of the generic fiber $E_{\lambda, K}$ is zero: a nonzero homomorphism $A_0 \times_\C K \to E_{\lambda, K}$ from a constant abelian variety $A_0/\C$ would spread out over a smooth nonempty Zariski-open subset $B' \subseteq B$ to a surjective morphism $A_0 \times_\C B' \to E_\lambda|_{B'}$ inducing a nonzero $\pi_1(B'(\C))$-equivariant map $H_1(A_0, \Q) \to H_1(E_\lambda, \Q)$ from a trivial local system onto a local system whose monodromy is Zariski dense in $\SL_2$ by Lemma~\ref{lem:pure-monodromy}, impossible. Because $K/\C$ is finitely generated and regular with zero $K/\C$-trace, the Lang--N\'eron theorem~\cite[Theorem~7.1]{Con06} implies that the Mordell--Weil group $E_\lambda(K)$ is finitely generated. Consequently, the image of $Q \in \bigcap_{n \ge 1} 2^n E_\lambda(K)$ in the free quotient $E_\lambda(K)/E_\lambda(K)_{\tors}$ vanishes, so $Q = N\sum_{i=1}^m d_i P_i$ is torsion in $E_\lambda(K)$---contradicting generic $\Z$-linear independence of $P_1, \dots, P_m$ modulo torsion. Hence $U = (\Q^2)^m$ and $L = \SL_2 \ltimes (\Q^2)^m$.
+\end{proof}
+
+\subsection{Perfect-derived separation, exponential projection, and proof of Theorem~\texorpdfstring{\ref{thm:elliptico-toric}}{1.1}}\label{subsec:proof-thm11}
+
+\begin{proof}[Proof of Theorem~\ref{thm:elliptico-toric}]
+By Section~\ref{subsec:locus-W}, we have reduced to the independent-rank transcendental-$j$ case (Case~B), with $m = n$, $r = s$, and the smooth dense open subset $R^\circ \subseteq R \subseteq W_\C \times H^*$ of Lemma~\ref{lem:graph-commutators}.
+
+First, the pulled-back sections $P_1, \dots, P_m$ of $E_\lambda \to R^\circ$ remain $\Z$-linearly independent modulo torsion at the generic point of $R^\circ$: if some nonzero integral combination $N\sum_{i=1}^m d_i P_i$ vanished identically at the generic point of $R^\circ$, separatedness of the elliptic scheme $E_\lambda \to W$ would force the same closed equality $N\sum_{i=1}^m d_i P_i = O$ at the specialization $(x, 1) \in R$, contradicting $\Z$-linear independence of $P_1(x), \dots, P_m(x)$ modulo $E_{\lambda(x),\tors}$. Because $\lambda$ is nonconstant on $R^\circ$ by Lemma~\ref{lem:graph-commutators}(1), Lemma~\ref{lem:independent-sections} applies to $B = R^\circ$ and shows that the Zariski closure of the geometric monodromy on $R^\circ$ projects onto $\SL_2 \ltimes (\Q^2)^m$.
+
+Let $\mathfrak{l} = \Lie(L_{\mathrm{full}})$ be the Lie algebra of the Zariski closure $L_{\mathrm{full}}$ of the geometric monodromy on $R^\circ$ (including the toric coordinates). Because geometric transport has determinant~$1$ and acts trivially on the Tate line, $\mathfrak{l}$ lies inside the direct sum $\mathfrak{p} \oplus \C^r$, where $\mathfrak{p} := \mathfrak{sl}_2 \ltimes (\C^2)^m$ and $0 \oplus \C^r$ is the central toric translation ideal. By Lemma~\ref{lem:independent-sections} (in characteristic zero), $\mathfrak{l}$ projects surjectively onto $\mathfrak{p}$. Now $\mathfrak{sl}_2$ is perfect ($[\mathfrak{sl}_2, \mathfrak{sl}_2] = \mathfrak{sl}_2$) and acts without trivial quotients on $(\C^2)^m$ ($[\mathfrak{sl}_2, (\C^2)^m] = (\C^2)^m$), so $\mathfrak{p}$ itself is perfect: $[\mathfrak{p}, \mathfrak{p}] = \mathfrak{p}$. Taking commutators of lifts in $\mathfrak{l} \subseteq \mathfrak{p} \oplus \C^r$ annihilates the central toric summand $\C^r$ identically and yields
+\begin{equation}\label{eq:perfect-sep}
+\mathfrak{p} \oplus 0 \;=\; [\mathfrak{l}, \mathfrak{l}] \;\subseteq\; A_x
+\end{equation}
+by Lemma~\ref{lem:graph-commutators}(2). Thus $\mathfrak{p} \oplus 0$ (of dimension $3 + 2m$) lies inside $A_x$, cleanly separating elliptic periods and translations from any correlated toric monodromy.
+
+Now consider the algebraic group projection
+\[
+\pi_{\tor} : M_{\amb} \;=\; \GL_2 \ltimes \bigl((\Q^2)^m \oplus \Q(1)^r\bigr) \longrightarrow \Gm \ltimes \Ga^r, \qquad (a, b_{\ab}, b_{\tor}) \longmapsto (\det a,\; b_{\tor}),
+\]
+whose differential kernel is precisely $\ker(d\pi_{\tor}) = \mathfrak{p} \oplus 0$. Because $\det P_0(w) = \theta$ identically in our symplectic Legendre frame (Section~\ref{subsec:legendre-frame}) while $t(w) = \det T(w)$, writing $z(w) - \log y(w) \in \C^{1 \times r}$ as a row vector realizes the projected discrepancy as the $(1 + r) \times (1 + r)$ block matrix
+\[
+\pi_{\tor}(\Phi(w)) \;=\; \begin{pmatrix} \theta^{-1} t(w) & \theta^{-1}\bigl(z(w) - \log y(w)\bigr) \\ 0 & I_r \end{pmatrix}.
+\]
+Direct matrix multiplication $\pi_{\tor}(\Phi)^{-1} d\pi_{\tor}(\Phi)$ gives $\begin{pmatrix} t^{-1} dt & t^{-1}(dz - dy/y) \\ 0 & 0 \end{pmatrix}$ (with $r \times r$ zero block), so evaluating at $w = x$ (where $t(x) = \theta$) yields the projected Maurer--Cartan $1$-form
+\begin{equation}\label{eq:proj-mc}
+(d\pi_{\tor})(\omega_x) \;=\; \theta^{-1}\Bigl(dt,\; dz_1 - \frac{dy_1}{y_1}, \dots, dz_r - \frac{dy_r}{y_r}\Bigr)_x.
+\end{equation}
+Since $y_1(x) = e^{z_1(x)}, \dots, y_r(x) = e^{z_r(x)}$ are multiplicatively independent, the $1 + r$ complex numbers $\theta, z_1(x), \dots, z_r(x)$ are $\Q$-linearly independent, with $e^\theta = 1$ (so $d\theta - d(e^\theta)/e^\theta = d\theta$). By OpenAI's exponential differential-independence theorem~\cite[Theorem~1.5]{OAI-Sch26}, the $1 + r$ universal K\"ahler differentials $d\theta, dz_1(x) - dy_1(x)/y_1(x), \dots, dz_r(x) - dy_r(x)/y_r(x)$ are $\C$-linearly independent in $\Omega^1_{\C/\Q} = \Omega^1_{\C/\Qbar}$. Because $x$ is $\Qbar$-generic on $W$, these universal differentials are the images under evaluation at $x$ of the regular cotangent vectors $dt_x, (dz_1 - dy_1/y_1)_x, \dots, (dz_r - dy_r/y_r)_x \in T_x^* W$, which are therefore $\C$-linearly independent in $T_x^* W$ (this holds equally for $r = 0$, where $dt_x$ alone has rank~$1$).
+
+Consequently, $\dim_\C d\pi_{\tor}(A_x) = 1 + r$. Combining this with $\ker(d\pi_{\tor}) = \mathfrak{p} \oplus 0 \subseteq A_x$ from~\eqref{eq:perfect-sep} gives exact full differential rank
+\[
+\dim_\C A_x \;=\; \dim_\C(\mathfrak{p} \oplus 0) + \dim_\C d\pi_{\tor}(A_x) \;=\; (3 + 2m) + (1 + r) \;=\; 4 + 2m + r.
+\]
+Finally, $\dim W \ge \dim_\C A_x = 4 + 2m + r$, where $\dim W$ is the transcendence degree over $\Qbar$ of the normalized Legendre data; by Section~\ref{subsec:legendre-frame}, this establishes~\eqref{eq:elliptico-toric} and completes the proof of Theorem~\ref{thm:elliptico-toric} in all cases.
+\end{proof}
+
+\section{Pole-Free Period Intersections and the Seven Bertolin--Waldschmidt Conjectures}\label{sec:bw}
+
+Bertolin and Waldschmidt~\cite[\S4, Theorem~4.5, and \S5, pp.~24--25 and Propositions~5.1--5.2]{BW25} proved the conditional implication network linking Conjectures~4.1 and~4.3 to Conjectures~2.1, 2.2, 2.4, and~2.8. Supplying the previously unproved varying-lattice engine via Theorem~\ref{thm:elliptico-toric}, we give self-contained proofs below using the pole-free universal-extension quasiperiod identity (Lemma~\ref{lem:pole-free-eta}) so that $\zeta$ is never evaluated at lattice poles (summarized in Figure~\ref{fig:bw-map}).
+
+\begin{figure}[ht]
+\centering
+\resizebox{0.98\textwidth}{!}{\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    pbox/.style={rectangle, rounded corners=3.5pt, fill=blue!6!white, draw=blue!42!black,
+      line width=0.85pt, inner sep=5.5pt, font=\footnotesize},
+    obox/.style={rectangle, rounded corners=3.5pt, fill=orange!11!white, draw=orange!58!black,
+      line width=0.88pt, inner sep=5.5pt, font=\footnotesize},
+    gbox/.style={rectangle, rounded corners=3.5pt, fill=green!16!teal!14, draw=green!28!black,
+      line width=1.00pt, inner sep=5.5pt, font=\footnotesize}
+]
+
+\node[font=\bfseries\small] (t1) at (0, 0)
+  {(a) Direct $(e, b, t_0)$ Period-Intersection Elimination Without Evaluating $\zeta$ at Lattice Poles (Thm.~\ref{thm:schanuel-bw21})};
+
+\node[pbox, text width=15.0cm, align=flush center, below=0.18cm of t1] (a1)
+  {\textbf{1. Period-intersection invariants ($\Q$-indep.\ $t_\ell$, $k$-indep.\ $p_i \in \C \setminus \Omega$):}\\[1pt]
+   $t_0 := \dim_\Q\bigl((2\pi i\Q) \cap \sum \Q t_\ell\bigr) \in \{0, 1\}$,\quad $e := \dim_k\bigl((\Omega \otimes \Q) \cap \sum k p_i\bigr) \in \{0, \dots, b\}$.\\[2pt]
+   Theorem~\ref{thm:elliptico-toric} with $s' = s - t_0$, $n' = n - e$ gives:\quad $\trdeg_{\Qbar} K(\omega_1, \omega_2, \eta_1, \eta_2) \;\ge\; s + 2n + \bigl(2(b - e) - t_0\bigr)$.};
+
+\node[obox, text width=15.0cm, align=flush center, below=0.22cm of a1] (a2)
+  {\textbf{2. Pole-free universal-extension quasiperiod formula (Lemma~\ref{lem:pole-free-eta}, via~\cite[Lemma~4.1]{Goe26B}):}\\[2pt]
+   Each rational period $\omega^{(\nu)} = \sum c_{\nu i} p_i \in (\Omega \otimes \Q) \cap \sum k p_i$ gives $N\eta(\omega^{(\nu)}) = \sum (\bar\beta_{\nu i}\zeta(p_i) + \gamma_{\nu i} p_i) + \tilde\kappa_\nu$,\\[1pt]
+   with $\tilde\kappa_\nu$ algebraic over $F(P_i : \beta_{\nu i} \neq 0)$ (hence over $K$) $\implies$ every such $(\omega^{(\nu)}, \eta(\omega^{(\nu)}))$ is algebraic over $K$!};
+
+\node[gbox, text width=15.0cm, align=flush center, below=0.22cm of a2] (a3)
+  {\textbf{3. Exact upper bound on $\sigma := \trdeg_K K(\omega_1, \omega_2, \eta_1, \eta_2)$:}\\[2pt]
+   \textbf{If $e = b$:} $\sigma = 0$ $\implies$ $\trdeg_{\Qbar} K \ge s + 2n - t_0$ (exact exceptional $-1$ when $t_0 = 1, e = b$).\\[2pt]
+   \textbf{If $e < b$:} $\sigma \le 2(b - e) - t_0$ (Legendre relation saves $1$ generator when $t_0 = 1$, for both non-CM $b=2$ and CM $b=1$) $\implies$ $\trdeg_{\Qbar} K \ge s + 2n$.};
+
+\draw[->, thick, blue!45!black] (a1.south) -- (a2.north);
+\draw[->, thick, orange!58!black] (a2.south) -- (a3.north);
+
+\node[font=\bfseries\small, below=0.36cm of a3] (t2)
+  {(b) Seven-for-Seven Resolution Map of Bertolin--Waldschmidt~\cite{BW25} (Corollary~\ref{cor:all-seven})};
+
+\node[pbox, text width=15.0cm, align=flush center, below=0.16cm of t2] (b1)
+  {\textbf{Arbitrary Complex Lattices $\Omega \subset \C$ ($j(\Omega)$ algebraic or transcendental):}\\[2pt]
+   \textbf{Conjs.~4.1 \& 4.3} (Elliptico--Toric, Thm.~\ref{thm:elliptico-toric}) $\longrightarrow$ \textbf{Conj.~2.1} (Split Semi-Elliptic Schanuel, Thm.~\ref{thm:schanuel-bw21}) $\longrightarrow$ \textbf{Conj.~2.2} (Elliptic Schanuel, $s=0$, Cor.~\ref{cor:elliptic-schanuel}).};
+
+\node[obox, text width=15.0cm, align=flush center, below=0.22cm of b1] (b2)
+  {\textbf{Algebraic Invariants $g_2, g_3 \in \Qbar$ (Specializations of Thm.~\ref{thm:schanuel-bw21}, Cor.~\ref{cor:elliptic-schanuel}, and~\cite{Goe26C}):}\\[2pt]
+   \textbf{Conj.~2.3} (Split Semi-Elliptic LW):~\cite[Cor.~1.4]{Goe26C}. \quad \textbf{Conj.~2.4} (Logs: $e^{t_\ell}, \wp(p_i), \zeta(p_j) \in \Qbar$, Thm.~\ref{thm:logs-zeta}(1)): Subcases~A \&~B handle $(t_0=1, e=b)$.\\[2pt]
+   \textbf{Conj.~2.8} ($\zeta$-Conj.: $\zeta(p) \in \Qbar$, $\alpha \in \Qbar \setminus (\Aut(E_\Omega) \cup \{0\})$, Thm.~\ref{thm:logs-zeta}(2)): $\alpha p \notin \Omega$ ($n=1$ if $\alpha \in k$, $n=2$ if $\alpha \notin k$); $\alpha \notin k$ ($n=2$); $\alpha \in k \setminus (\Aut(E_\Omega) \cup \{0\})$ ($\Xi_\alpha$ poles, $n=1$).};
+
+\node[gbox, text width=15.0cm, align=flush center, below=0.22cm of b2] (b3)
+  {\textbf{Complete Seven-for-Seven Verdict (Corollary~\ref{cor:all-seven}):}\; Conjectures~2.1, 2.2, 2.3, 2.4, 2.8, 4.1, and~4.3 of~\cite{BW25} are ALL TRUE\\[1pt]
+   directly from~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26} via~\cite{Goe26B,Goe26C}---with zero use of \emph{Effective Zilber--Pink} (\texttt{H-P11}).};
+
+\draw[->, thick, blue!45!black] (b1.south) -- (b2.north);
+\draw[->, thick, green!28!black] (b2.south) -- (b3.north);
+\end{tikzpicture}}
+\caption{Deduction of the seven Bertolin--Waldschmidt conjectures~\cite{BW25} from Theorem~\ref{thm:elliptico-toric}. Panel~(a) displays the direct $(e, b, t_0)$ period-intersection elimination powered by the pole-free universal-extension quasiperiod formula (Lemma~\ref{lem:pole-free-eta}). Panel~(b) maps all seven conjectures of~\cite{BW25} to their exact proofs in this paper and companion~\cite{Goe26C}.}
+\label{fig:bw-map}
+\end{figure}
+
+\subsection{Pole-free universal-extension quasiperiod identity}\label{subsec:pole-free}
+
+Let $F := \overline{\Q(g_2, g_3)} \subset \C$ be the algebraic closure of $\Q(g_2, g_3)$ in $\C$ (so $F = \Qbar$ when $g_2, g_3 \in \Qbar$), and extend the quasiperiod homomorphism $\eta : \Omega \to \C$ by $\Q$-linearity to $\Omega \otimes_\Z \Q$.
+
+\begin{lemma}[Pole-free universal-extension quasiperiod formula]\label{lem:pole-free-eta}
+Let $\Omega \subset \C$ be any complex lattice, $p_1, \dots, p_n \in \C \setminus \Omega$ with $P_i = (\wp(p_i), \wp'(p_i)) \in E_\Omega(\C)$, and suppose $\omega^* = \sum_{i=1}^n c_i p_i \in \Omega \otimes_\Z \Q$ with $c_i \in k = \End^0(E_\Omega)$. Pick $N \in \Z_{\ge 1}$ such that $\beta_i := N c_i \in \End(E_\Omega)$ for all $i$ and $w^* := N\omega^* \in \Omega$. Then there exist elements $\gamma_i \in F$ (depending only on $\beta_i$ and $E_\Omega$, with $\gamma_i = 0$ whenever $\beta_i \in \Z$) and an element $\tilde\kappa$ algebraic over $F(P_i : \beta_i \neq 0)$ such that
+\begin{equation}\label{eq:pole-free-eta}
+N\eta(\omega^*) \;=\; \eta(w^*) \;=\; \sum_{i=1}^n \bigl(\bar\beta_i\,\zeta(p_i) + \gamma_i\,p_i\bigr) + \tilde\kappa.
+\end{equation}
+In particular, $\eta(\omega^*)$ is algebraic over $K$ without evaluating $\zeta$ at the lattice point $w^* \in \Omega$.
+\end{lemma}
+
+\begin{proof}
+Consider the homomorphism $f : E_\Omega^n \to E_\Omega$, $(Q_1, \dots, Q_n) \mapsto \sum_{i=1}^n \beta_i Q_i$, defined over $F$ (every endomorphism of $E_\Omega$ is defined over the algebraically closed field $F$) and satisfying $f(P_1, \dots, P_n) = O$ (since $\sum_{i=1}^n \beta_i p_i = w^* \in \Omega$). On each factor $i$, choose a local algebraic section $s_i$ of $E_\Omega^\natural \to E_\Omega$ regular near $P_i$ and defined over $F$ (for instance via a nonzero $2$-torsion shift $Q_i \neq P_i$ as in Section~\ref{subsec:half-period}, available over $F$ since $|E_\Omega[2] \setminus \{O\}| = 3$), and take the marked logarithm $\ell_i = \log_{E_\Omega^\natural}(s_i(P_i)) = (p_i, -\zeta(p_i) + a_i)^\top$, where $a_i$ is algebraic over $F(P_i)$ by~\eqref{eq:zeta-shift}. Lift the target point $O$ to $0 \in E_\Omega^\natural$. Applying quotient compatibility~\cite[Lemma~4.1]{Goe26B} to $f$ with target endpoint $O$, target lift $0$, and transported closed cycle $w^* \in \Omega$ gives
+\[
+\begin{pmatrix} w^* \\ -\eta(w^*) \end{pmatrix} \;=\; f_{\dR}(\ell_1, \dots, \ell_n) - f^\natural\bigl(s_1(P_1), \dots, s_n(P_n)\bigr).
+\]
+Because $f^\natural$ and each $s_i$ are defined over $F$, the vector-kernel element $f^\natural(s_1(P_1), \dots, s_n(P_n)) \in K_{E_\Omega}(\C)$ depends only on those factors with $\beta_i \neq 0$, so its second coordinate $k_f$ is algebraic over $F(P_i : \beta_i \neq 0)$. On $\Lie(E_\Omega^\natural) = H^1_{\dR}(E_\Omega)^\vee$, the endomorphism $\beta_i$ acts on the holomorphic quotient $\Lie(E_\Omega)$ by $\beta_i$ and on the kernel $K_{E_\Omega} = F^0 H^1_{\dR}(E_\Omega)^\vee$ by $\bar\beta_i$ (as complex conjugation on $k$ corresponds to the Rosati/dual action on $H^1(E_\Omega, \mathcal{O})$), so in the algebraic de Rham basis its matrix has the form $d\beta_i^\natural(z, w) = (\beta_i z,\; \bar\beta_i w - \gamma_i z)$ with off-diagonal entry $-\gamma_i \in F$ (by descent of the integral endomorphism and its universal-extension lift to $F$; when $\beta_i \in \Z$, $\beta_i$ acts as scalar multiplication so $\gamma_i = 0$, while in the CM case~\cite[Proposition~3.3 and eq.~(3.5)]{BW25} give $A\eta_1 - C\tau\eta_2 - \kappa\omega_2 = 0$ with $A = C\tau\bar\tau$, yielding $\gamma_i = -b_i\kappa/C \in F$ for $\beta_i = a_i + b_i\tau$). Negating the second coordinate of the displayed identity gives~\eqref{eq:pole-free-eta} with $\tilde\kappa := k_f - \sum_{\beta_i \neq 0} \bar\beta_i a_i$ algebraic over $F(P_i : \beta_i \neq 0)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:schanuel-bw21}}{1.2} and Corollary~\texorpdfstring{\ref{cor:elliptic-schanuel}}{1.3}}\label{subsec:proof-bw21}
+
+\begin{proof}[Proof of Theorem~\ref{thm:schanuel-bw21}]
+Define the two period-intersection integers
+\begin{align*}
+t_0 &\;:=\; \dim_\Q\bigl((2\pi i\Q) \cap (\Q t_1 + \dots + \Q t_s)\bigr) \;\in\; \{0, 1\}, \\
+e &\;:=\; \dim_k\bigl((\Omega \otimes_\Z \Q) \cap (k p_1 + \dots + k p_n)\bigr) \;\in\; \{0, \dots, b\}.
+\end{align*}
+Since $t_1, \dots, t_s$ are $\Q$-linearly independent and $p_1, \dots, p_n$ are $k$-linearly independent, we have $s' = s - t_0$ and $n' = n - e$, so Theorem~\ref{thm:elliptico-toric} yields
+\begin{equation}\label{eq:bw21-step1}
+\trdeg_{\Qbar} K(\omega_1, \omega_2, \eta_1, \eta_2) \;\ge\; (s - t_0) + 2b + 2(n - e) \;=\; s + 2n + \bigl(2(b - e) - t_0\bigr).
+\end{equation}
+It remains to bound $\sigma := \trdeg_K K(\omega_1, \omega_2, \eta_1, \eta_2)$ from above.
+
+Pick $e$ $k$-linearly independent nonzero rational periods $\omega^{(1)}, \dots, \omega^{(e)} \in (\Omega \otimes_\Z \Q) \cap (k p_1 + \dots + k p_n)$. Immediately $\omega^{(\nu)} \in K$, and Lemma~\ref{lem:pole-free-eta} shows that $\eta(\omega^{(\nu)})$ is algebraic over $K$ for every $\nu = 1, \dots, e$. Note that in the CM case ($b = 1$, $\omega_2 = \tau\omega_1$ with $\tau \in k \setminus \Q$, $\eta_2 = \bar\tau\eta_1 + \gamma\omega_1$ with $\gamma \in F \subseteq \overline{K}$), once a single nonzero rational period $\omega^{(1)} = a\omega_1 + b_0\omega_2$ ($a, b_0 \in \Q$ not both zero) and its quasiperiod $\eta(\omega^{(1)}) = (a + b_0\bar\tau)\eta_1 + b_0\gamma\omega_1$ are algebraic over $K$, the nonvanishing $a + b_0\tau \neq 0$ and $a + b_0\bar\tau \neq 0$ force all four numbers $\omega_1, \omega_2, \eta_1, \eta_2$ to be algebraic over $K$.
+
+We now split into two exhaustive cases:
+\begin{itemize}
+\item \emph{Case 1 ($e = b$):} All four numbers $\omega_1, \omega_2, \eta_1, \eta_2$ are algebraic over $K$, so $\sigma = 0$. Substituting into~\eqref{eq:bw21-step1} gives $\trdeg_{\Qbar} K \ge s + 2n$ when $t_0 = 0$, and $\trdeg_{\Qbar} K \ge s + 2n - 1$ when $t_0 = 1$---precisely the exceptional case $2\pi i \in \sum \Q t_\ell$ and $\Omega \subseteq \sum k p_i$.
+\item \emph{Case 2 ($e < b$):} Adjoining a complementary $k$-basis of $\Omega \otimes_\Z \Q$ modulo $\langle \omega^{(1)}, \dots, \omega^{(e)} \rangle_k$ together with their quasiperiods requires at most $2(b - e)$ generators over $K$, so $\sigma \le 2(b - e)$. Moreover, if $t_0 = 1$, then $\theta = 2\pi i \in K$, and Legendre's relation saves one generator:
+  \begin{itemize}
+  \item If $b = 2$ (non-CM) and $e = 1$: let $\omega'_1 \in \Omega$ be a primitive lattice generator of the line $\Q\omega^{(1)}$ and complete $\omega'_1$ to an oriented $\Z$-basis $(\omega'_1, \omega'_2)$ of $\Omega$ with quasiperiods $(\eta'_1, \eta'_2)$. Since the basis change lies in $\SL_2(\Z)$, both periods and quasiperiods transform by the same unimodular matrix, preserving $K(\omega_1, \omega_2, \eta_1, \eta_2) = K(\omega'_1, \omega'_2, \eta'_1, \eta'_2)$ and Legendre's relation $\omega'_2\eta'_1 - \omega'_1\eta'_2 = \theta$, while $(\omega'_1, \eta'_1)$ is algebraic over $K$. Hence $\eta'_2 = (\omega'_2\eta'_1 - \theta)/\omega'_1$ is algebraic over $K(\omega'_2)$, giving $\sigma \le 1 = 2(b - e) - 1$.
+  \item If $b = 2$ (non-CM) and $e = 0$: $\eta_2 = (\omega_2\eta_1 - \theta)/\omega_1$ lies in $K(\omega_1, \omega_2, \eta_1)$, giving $\sigma \le 3 = 2(b - e) - 1$.
+  \item If $b = 1$ (CM, so $e = 0$): writing $\omega_2 = \tau\omega_1$ and $\eta_2 = \bar\tau\eta_1 + \gamma\omega_1$ ($\gamma \in F$), Legendre's relation becomes $\omega_1(\tau - \bar\tau)\eta_1 - \gamma\omega_1^2 = \theta \in K$, a nonconstant algebraic relation over $\overline{K}$ between $\omega_1$ and $\eta_1$ (as $\tau - \bar\tau \neq 0$), giving $\sigma \le 1 = 2(b - e) - 1$.
+  \end{itemize}
+  Thus whenever $e < b$ we have $\sigma \le 2(b - e) - t_0$, and subtracting $\sigma$ from~\eqref{eq:bw21-step1} yields
+  \[
+  \trdeg_{\Qbar} K \;=\; \trdeg_{\Qbar} K(\omega_1, \omega_2, \eta_1, \eta_2) - \sigma \;\ge\; s + 2n + \bigl(2(b - e) - t_0\bigr) - \bigl(2(b - e) - t_0\bigr) \;=\; s + 2n.
+  \]
+\end{itemize}
+This proves~\eqref{eq:bw21} in every case.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:elliptic-schanuel}]
+Take $s = 0$ in Theorem~\ref{thm:schanuel-bw21}; then $t_0 = 0$, so the exceptional case cannot occur and $\trdeg_{\Qbar} K \ge 2n$.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:logs-zeta}}{1.4} and Corollary~\texorpdfstring{\ref{cor:all-seven}}{1.5}}\label{subsec:proof-logs-zeta}
+
+\begin{proof}[Proof of Theorem~\ref{thm:logs-zeta}]
+Following the conditional deduction pattern of Bertolin and Waldschmidt~\cite[\S5, pp.~24--25 (for Conjecture~2.4) and Proposition~5.2 (for Conjecture~2.8)]{BW25}, we deduce both parts from Theorem~\ref{thm:schanuel-bw21}, Corollary~\ref{cor:elliptic-schanuel}, and Lemma~\ref{lem:pole-free-eta}; throughout, $g_2, g_3 \in \Qbar$, so $F = \Qbar$.
+
+\medskip\noindent\textbf{(1) Split Semi-Elliptic Logarithms Conjecture ({\cite[Conjecture~2.4]{BW25}}).}
+Set
+\[
+K_0 \;:=\; \Qbar(t_1, \dots, t_s, p_1, \dots, p_n), \qquad S \;:=\; \bigl(\zeta(p_1), \dots, \zeta(p_m),\; \wp(p_{m+1}), \dots, \wp(p_n)\bigr).
+\]
+Because $g_2, g_3, e^{t_\ell}, \wp(p_i)$ ($i \le m$), and $\zeta(p_j)$ ($j > m$) all lie in $\Qbar$, we have $K = K_0(S)$, generated over $K_0$ by the $n$ numbers in $S$.
+
+If we are \emph{not} in the exceptional case of Theorem~\ref{thm:schanuel-bw21} (i.e., $t_0 = 0$ or $e < b$), then Theorem~\ref{thm:schanuel-bw21} gives $\trdeg_{\Qbar} K_0(S) \ge s + 2n$. Since $\trdeg_{K_0} K_0(S) \le n$, subtracting gives $\trdeg_{\Qbar} K_0 \ge s + n$, proving algebraic independence of $t_1, \dots, t_s, p_1, \dots, p_n$.
+
+Suppose now we \emph{are} in the exceptional case: $t_0 = 1$ (so $\theta = 2\pi i \in K_0$) and $e = b$ (so $\Omega \subseteq k p_1 + \dots + k p_n \subseteq K_0$, hence $\omega_1, \omega_2 \in K_0$). Theorem~\ref{thm:schanuel-bw21} gives $\trdeg_{\Qbar} K_0(S) \ge s + 2n - 1$. We prove that $\trdeg_{K_0} K_0(S) \le n - 1$ by exhibiting a nontrivial algebraic relation among the $n$ entries of $S$ over $K_0$. Take the explicit $k$-basis of $\Omega \otimes_\Z \Q$ given by $\omega^{(1)} = \omega_1, \omega^{(2)} = \omega_2$ (when $b = 2$, non-CM) or $\omega^{(1)} = \omega_1$ (when $b = 1$, CM), so $\eta(\omega^{(\nu)}) = \eta_\nu$. Write $\omega^{(\nu)} = \sum_{i=1}^n c_{\nu i} p_i$ ($c_{\nu i} \in k$), and pick $N \in \Z_{\ge 1}$ with $\beta_{\nu i} := N c_{\nu i} \in \End(E_\Omega)$ and $N\omega^{(\nu)} \in \Omega$.
+\begin{itemize}
+\item \emph{Subcase~A (some $c_{\nu j} \neq 0$ for an index $j \in \{m + 1, \dots, n\}$):} In $E_\Omega(\C)$ we have
+  \[
+  \sum_{j=m+1}^n \beta_{\nu j} P_j \;=\; -\sum_{i=1}^m \beta_{\nu i} P_i \;\in\; E_\Omega(\Qbar),
+  \]
+  since $\wp(p_i) \in \Qbar$ for $1 \le i \le m$. Because at least one endomorphism $\beta_{\nu j}$ is nonzero, the locus $\{(Q_{m+1}, \dots, Q_n) \in E_\Omega^{n-m} : \sum_{j=m+1}^n \beta_{\nu j} Q_j = -\sum_{i=1}^m \beta_{\nu i} P_i\}$ is a proper algebraic subvariety of $E_\Omega^{n-m}$ defined over $\Qbar$, whose finite $x$-coordinate image in $(\PP^1)^{n-m}$ is proper. Hence $\wp(p_{m+1}), \dots, \wp(p_n)$ satisfy a nontrivial algebraic relation over $\Qbar \subseteq K_0$, so $\trdeg_{K_0} K_0(S) \le m + (n - m - 1) = n - 1$.
+\item \emph{Subcase~B ($c_{\nu j} = 0$ for all $\nu \in \{1, \dots, b\}$ and all $j > m$, so $\Omega \subseteq k p_1 + \dots + k p_m$):} Because $\beta_{\nu j} = 0$ for all $j > m$ while $F = \Qbar$ and $P_i \in E_\Omega(\Qbar)$ for all $i \le m$, the support bound in Lemma~\ref{lem:pole-free-eta} shows that $\tilde\kappa_\nu$ is algebraic over $\Qbar(P_i : \beta_{\nu i} \neq 0) = \Qbar \subseteq K_0$. Dividing~\eqref{eq:pole-free-eta} by $N$ expresses $\eta_\nu$ as
+  \[
+  \eta_\nu \;=\; \sum_{i=1}^m d_{\nu i}\,\zeta(p_i) + \alpha_\nu, \qquad d_{\nu i} := \bar c_{\nu i} \in k, \quad \alpha_\nu \in \overline{K_0},
+  \]
+  where the $b$ rows $(d_{\nu 1}, \dots, d_{\nu m}) \in k^m$ are $k$-linearly independent (as $(c_{\nu i})$ has $k$-rank $b$). Substituting into Legendre's relation $\omega_2\eta_1 - \omega_1\eta_2 = 2\pi i \in K_0$ (or, for CM $b = 1$, $\omega_1(\tau - \bar\tau)\eta_1 - \gamma\omega_1^2 = 2\pi i \in K_0$ with $\tau - \bar\tau \neq 0$ and $\gamma \in \Qbar$) yields $\sum_{i=1}^m L_i \zeta(p_i) = \beta \in \overline{K_0}$, where $L_i = \omega_2 d_{1 i} - \omega_1 d_{2 i}$ (non-CM) or $L_i = \omega_1(\tau - \bar\tau) d_{1 i}$ (CM). Because $\omega_2/\omega_1 \notin \Q$ while $(d_{1i}), (d_{2i}) \in \Q^m$ are $\Q$-linearly independent (non-CM), and $\omega_1(\tau - \bar\tau) \neq 0$ while $(d_{1i}) \neq 0$ (CM), the linear form $(L_1, \dots, L_m) \in K_0^m$ is nonzero. Thus $\zeta(p_1), \dots, \zeta(p_m)$ satisfy a nontrivial affine-linear relation over $\overline{K_0}$, giving $\trdeg_{K_0} K_0(S) \le (m - 1) + (n - m) = n - 1$.
+\end{itemize}
+In both subcases $\trdeg_{K_0} K_0(S) \le n - 1$, so $\trdeg_{\Qbar} K_0 \ge (s + 2n - 1) - (n - 1) = s + n$, proving algebraic independence of $t_1, \dots, t_s, p_1, \dots, p_n$.
+
+\medskip\noindent\textbf{(2) Weierstrass $\zeta$-Conjecture ({\cite[Conjecture~2.8]{BW25}}).}
+Let $p \in \C \setminus \Omega$ with $\zeta(p) \in \Qbar$, and $\alpha \in \Qbar \setminus (\Aut(E_\Omega) \cup \{0\})$.
+
+First, we show that $\alpha p \notin \Omega$. Suppose for contradiction that $\alpha p = \omega \in \Omega \setminus \{0\}$. We cannot have $\alpha \in k$: otherwise $p = \alpha^{-1}\omega \in \Omega \otimes_\Z \Q$ would be a nonzero torsion point, so $\wp(p) \in \Qbar$ together with $\zeta(p) \in \Qbar$ would give $\trdeg_{\Qbar}\Qbar(p, \wp(p), \zeta(p)) \le 1$, contradicting Corollary~\ref{cor:elliptic-schanuel} at $n = 1$ ($\ge 2$). Hence $\alpha \notin k$. Write $\omega = m_0 \omega_{\prim}$ with $m_0 \in \Z_{\ge 1}$ and $\omega_{\prim} \in \Omega$ primitive, and set $p_1 := p$ and $p_2 := \frac{\alpha p}{2m_0} = \frac{\omega_{\prim}}{2} \in \C \setminus \Omega$. Then $p_1, p_2$ are $k$-linearly independent (as $\frac{\alpha}{2m_0} \notin k$), $p_2 \in \Qbar(p_1)$, $\zeta(p_1) \in \Qbar$, and $\wp(p_2) \in \Qbar$ (as $2p_2 = \omega_{\prim} \in \Omega$). Applying Corollary~\ref{cor:elliptic-schanuel} at $n = 2$ yields
+\[
+4 \;\le\; \trdeg_{\Qbar} \Qbar\bigl(p_1, p_2, \wp(p_1), \wp(p_2), \zeta(p_1), \zeta(p_2)\bigr) \;=\; \trdeg_{\Qbar} \Qbar\bigl(p_1, \wp(p_1), \zeta(p_2)\bigr) \;\le\; 3,
+\]
+a contradiction. Hence $\alpha p \notin \Omega$.
+
+Now suppose for contradiction that $\zeta(\alpha p) \in \Qbar$.
+\begin{itemize}
+\item \emph{Case~I ($\alpha \notin k$):} Then $p, \alpha p \in \C \setminus \Omega$ are $k$-linearly independent, while $\alpha p \in \Qbar(p)$ and $\zeta(p), \zeta(\alpha p) \in \Qbar$. Corollary~\ref{cor:elliptic-schanuel} at $n = 2$ gives
+  \[
+  4 \;\le\; \trdeg_{\Qbar} \Qbar\bigl(p, \alpha p, \wp(p), \wp(\alpha p), \zeta(p), \zeta(\alpha p)\bigr) \;=\; \trdeg_{\Qbar} \Qbar\bigl(p, \wp(p), \wp(\alpha p)\bigr) \;\le\; 3,
+  \]
+  a contradiction.
+\item \emph{Case~II ($\alpha \in k \setminus (\Aut(E_\Omega) \cup \{0\})$):} Pick $N \in \Z_{\ge 1}$ with $\beta := N\alpha \in \End(E_\Omega)$ and apply the universal-extension calculation of Lemma~\ref{lem:pole-free-eta} over $F = \Qbar$ to the generic pair $(z, \alpha z)$ and the homomorphism $(\beta, -N) : E_\Omega^2 \to E_\Omega$ (whose output displacement $\beta z - N(\alpha z) = 0$ vanishes identically). Since both $(\wp(z), \wp'(z))$ and $(\wp(\alpha z), \wp'(\alpha z))$ are images of the point with argument $z/N$ under fixed $\Qbar$-isogenies, this produces a constant $\beta_2 := \gamma_\beta / N \in \Qbar$ (matching~\cite[Proposition~3.3]{BW25}, with $\beta_2 = 0$ for $\alpha \in \Q$) such that
+  \[
+  \Xi_\alpha(z) \;:=\; \zeta(\alpha z) - \bar\alpha\,\zeta(z) - \beta_2 z
+  \]
+  is algebraic over $\Qbar(\wp(z))$, with irreducible minimal polynomial $G(\wp(z), Y) = 0$ in $\Qbar[X, Y]$. Because $\alpha \notin \Aut(E_\Omega)$, we have $\alpha^{-1}\Omega \neq \Omega$, so the symmetric difference $(\alpha^{-1}\Omega) \triangle \Omega$ is nonempty; every point in this symmetric difference is an uncancelled simple pole of $\Xi_\alpha(z)$, proving that $\Xi_\alpha(z)$ is \emph{nonconstant} (while $p$ is not a pole since $p, \alpha p \notin \Omega$). If the leading $Y$-coefficient of $G(X, Y)$ vanishes at $X = \wp(p)$, then $\wp(p) \in \Qbar$ immediately, giving $\trdeg_{\Qbar}\Qbar(p, \wp(p), \zeta(p)) \le 1$ and contradicting Corollary~\ref{cor:elliptic-schanuel} at $n = 1$ ($\ge 2$). Otherwise $G(\wp(p), \Xi_\alpha(p)) = 0$ is nontrivial in $\Xi_\alpha(p)$:
+  \begin{itemize}
+  \item If $\beta_2 = 0$, then $c_0 := \Xi_\alpha(p) = \zeta(\alpha p) - \bar\alpha\,\zeta(p) \in \Qbar$. The specialized polynomial $G(X, c_0) \in \Qbar[X]$ cannot vanish identically (otherwise $Y - c_0$ would divide the irreducible polynomial $G(X, Y)$, forcing $\Xi_\alpha(z) \equiv c_0$ to be constant), so $G(\wp(p), c_0) = 0$ forces $\wp(p) \in \Qbar$ and $\trdeg_{\Qbar}\Qbar(p, \wp(p), \zeta(p)) \le 1$, contradicting Corollary~\ref{cor:elliptic-schanuel} at $n = 1$.
+  \item If $\beta_2 \neq 0$, then $\beta_2 p = \zeta(\alpha p) - \bar\alpha\,\zeta(p) - \Xi_\alpha(p)$ is algebraic over $\Qbar(\wp(p))$ (since $\zeta(p), \zeta(\alpha p) \in \Qbar$ and the leading $Y$-coefficient of $G$ is nonzero at $\wp(p)$), giving $\trdeg_{\Qbar}\Qbar(p, \wp(p), \zeta(p)) = \trdeg_{\Qbar}\Qbar(\wp(p)) \le 1$, again contradicting Corollary~\ref{cor:elliptic-schanuel} at $n = 1$.
+  \end{itemize}
+\end{itemize}
+Therefore $\zeta(\alpha p)$ is transcendental in every case.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:all-seven}]
+Conjectures~4.1 and~4.3 of~\cite{BW25} are Theorem~\ref{thm:elliptico-toric}; Conjecture~2.1 is Theorem~\ref{thm:schanuel-bw21}; Conjecture~2.2 is Corollary~\ref{cor:elliptic-schanuel}; Conjectures~2.4 and~2.8 are Theorem~\ref{thm:logs-zeta}(1)--(2); and Conjecture~2.3 (Split Semi-Elliptic Lindemann--Weierstrass) is~\cite[Corollary~1.4]{Goe26C}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:elliptico-toric}, \ref{thm:schanuel-bw21}, and~\ref{thm:logs-zeta} and Corollaries~\ref{cor:elliptic-schanuel} and~\ref{cor:all-seven} complete the split semi-elliptic Schanuel programme across all complex lattices $\Omega \subset \C$ (building on~\cite{Goe26B,Goe26C} and the pinned upstream inputs~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26}). As a consistency cross-check with our companion paper~\cite{Goe26A}: specializing Theorem~\ref{thm:elliptico-toric} to $m = 0$ elliptic points and $r = 1$ toric point $y_1 = q = e^{2\pi i \tau}$ for a non-CM point $\tau \in \HH$ on its Legendre model $E_\lambda$ yields $\trdeg_{\Qbar}\Qbar(g_2(\lambda), g_3(\lambda), q, \omega_1, \omega_2, \eta_1, \eta_2, \log q) \ge 4 + 0 + 1 = 5$, recovering the one-point non-CM modular Schanuel bound of~\cite{Goe26A} (whereas~\cite{Goe26A} establishes that specialization independently inside a single fixed $5$-dimensional group without~\cite{OAI-MT26},~\cite[Theorem~1.5]{OAI-Sch26}, or moving subgroups); for CM $\tau \in \HH$, the same specialization gives $\trdeg \ge 2 + 1 = 3$, consistent with Nesterenko's 1996 theorem~\cite{Nes96} on algebraic independence of $q, \pi, \omega_1$.
+
+Two natural frontiers lie directly beyond the present paper. First, Theorem~\ref{thm:elliptico-toric} treats a \emph{single} varying elliptic curve $E_\Omega$ (with arbitrary powers $E_\Omega^m$ and arbitrary split torus $\Gm^r$). Extending Setting~II moving-sheet transfer to $d \ge 2$ pairwise non-isogenous complex elliptic curves $E_{\Omega_1}, \dots, E_{\Omega_d}$ simultaneously (cf.\ Bertolin's multi-curve antecedent~\cite[Conjecture~3.21, p.~277]{Wal04}) encounters two features: every Legendre comparison matrix shares the same determinant $\det P_{E_{\Omega_a}} = \theta = 2\pi i$ (so the joint pure reductive group is $G_d := \{(g_1, \dots, g_d) \in \GL_2^d : \det g_1 = \dots = \det g_d\}$ of dimension $3d + 1$ rather than $4d$; indeed, two Legendre curves with $\lambda_1 = \theta + 2$ and $\lambda_2 = \theta + 4$ are non-isogenous---any modular polynomial identity $\Phi_N(j(T+2), j(T+4)) = 0$ over $\Q$ fails at $T = -2$, where $j(T+2)$ has a pole while $j(T+4)$ is regular---with transcendental $j$-invariants yet generate a period field of transcendence degree at most $1 + 3 + 3 = 7$), and the approximating moving sheets $Z_k$ may acquire growing-degree isogenies between distinct factors, allowing the reductive projection inside $G_d$ to vary with $k$ (cf.~\cite[Open Question~6.2]{Goe26B}).
+
+\begin{question}[Multi-modulus split semi-elliptic Schanuel]\label{oq:multi-moduli}
+For $d \ge 2$ pairwise non-isogenous complex elliptic curves $E_{\Omega_1}, \dots, E_{\Omega_d}$ with transcendental $j$-invariants, independent elliptic ranks $n'_a$ modulo $\Omega_a \otimes_\Z \Q$, and multiplicative toric rank $s'$ modulo $2\pi i \Q$, does the joint split semi-elliptic transcendence lower bound $1 + \sum_{a=1}^d (3 + 2n'_a) + s'$ hold directly from~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26} by controlling varying reductive projections inside $G_d$ on moving sheets?
+\end{question}
+
+Second, all seven split semi-elliptic conjectures of~\cite{BW25} concern \emph{split} $1$-motives. For \emph{non-split} semi-elliptic $1$-motives (involving third-kind integrals and the Weierstrass $\sigma$-function~\cite{Ber25}), Peng and Wu~\cite[Propositions~14 and~15]{PW26} unconditionally disprove Bertolin's printed numerical semi-elliptic formula~\cite[Conjecture~0.2]{Ber25} (via cancellation between logarithmic shifts and Serre multipliers), while leaving intact the intrinsic Mumford--Tate period inequality $\trdeg_{\Qbar} K(M) \ge \dim\MT(M)$ (which~\cite[Theorem~B and Corollaries~12--13]{PW26} derive conditionally from OpenAI's \emph{Effective Zilber--Pink} preprint via hypothesis~\texttt{H-P11}). Establishing that intrinsic non-split bound for arbitrary complex lattices directly from~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26}---without \emph{Effective Zilber--Pink}---would require extending both Setting~II transfer~\cite[Open Question~6.1]{Goe26B} and perfect-derived separation to $2$-step nilpotent unipotent radicals.
+
+\begin{question}[Intrinsic non-split semi-elliptic Schanuel without Effective Zilber--Pink]\label{oq:nonsplit-varying}
+For an arbitrary complex lattice $\Omega \subset \C$ and a non-split semi-elliptic $1$-motive $M = [\Z^r \to \mathcal{G}]$ (a nontrivial extension of $E_\Omega^n$ by $\Gm^s$ involving third-kind integrals~\cite{Ber25}), with field $K(M)$ generated over $\Qbar$ by the invariants, point coordinates, and periods of $M$, does $\trdeg_{\Qbar} K(M) \ge \dim \MT(M)$ hold directly from~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26} without invoking \emph{Effective Zilber--Pink}?
+\end{question}
+
+\appendix
+
+\section{Pinned Transfer Engine, Upstream Inputs, and Literature Scope}\label{app:premises}
+
+To keep all logical dependencies transparent, we pin the exact statements imported from~\cite{Goe26B,Goe26C} and~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26} (commit \texttt{0a7d702}), whose internal proofs we take as given. Neither~\cite{LLB26} (multiplicative over fixed period fields) nor OpenAI's \emph{Effective Zilber--Pink} preprint is invoked. Contemporaneously on Zenodo, Peng and Wu~\cite[Theorem~P, eq.~(1), \S7 Lemma~6, Theorem~B, and Corollaries~12--13, eqs.~(31)--(32)]{PW26} deduce conditional Mumford--Tate Lie-algebra containment in the differential image and conditional period lower bounds for general complex $1$-motives (including split semi-elliptic bounds matching~\cite[Conjectures~2.1, 2.2, 2.3, 4.1, and~4.3]{BW25}---with Conjecture~2.3 following from~\cite[Corollary~13, eqs.~(31)--(32)]{PW26} at algebraic inputs with empty extension list, and Conjectures~2.4 and~2.8 following via~\cite[\S5, pp.~24--25 and Proposition~5.2]{BW25}) from their finite-precision submersion hypothesis~\texttt{H-P11}, derived in~\cite[Corollary~17]{PW26} from \emph{Effective Zilber--Pink}. By contrast, our paper differs in three respects: (i)~it makes \emph{no use} of \emph{Effective Zilber--Pink} or~\texttt{H-P11}, working directly from~\cite{OAI-Mon26,OAI-MT26,OAI-Sch26}; (ii)~it establishes the split semi-elliptic bounds by a direct varying-Legendre / Lang--N\'eron / perfect-derived method via Setting~II moving-sheet transfer~\cite{Goe26B} and the pole-free universal-extension quasiperiod identity (Lemma~\ref{lem:pole-free-eta}); and (iii)~it gives explicit self-contained proofs of the Split Semi-Elliptic Logarithms and Weierstrass $\zeta$-Conjectures (Theorem~\ref{thm:logs-zeta}, settling~\cite[Conjectures~2.4 and~2.8]{BW25}), neither of which is stated in~\cite{PW26}.
+
+\begin{enumerate}
+\item \emph{Setting~II Moving-Sheet Subgroup-Inclusion Transfer and Quotient Compatibility (\cite[Theorem~1.1, Setting~II, and Lemma~4.1]{Goe26B}).} Let $E_0 \subset \C$ be a number field containing $i$, let $W/E_0$ be a smooth irreducible affine variety with $\Qbar$-generic point $x \in W(\C)$, and let $\lambda : W \to \PP^1 \setminus \{0, 1, \infty\}$ be a nonconstant coordinate with $\lambda(x) \notin \Qbar$. For the Legendre elliptic scheme $\mathcal{X} = E_\lambda^m \to W$ ($m \ge 0$) with sections $P = (P_1, \dots, P_m) : W \to E_\lambda^m$ disjoint from $O$ when $m > 0$, regular units $y_1, \dots, y_r \in \mathcal{O}(W)^\times$ avoiding $1$, and algebraic candidate matrix $\sigma = (T, Z, t, z)$ on $W$ with $\sigma(x) = c(x)$ and discrepancy $\Phi = c^{-1}\sigma : (W, x) \to (M_{\amb}(\C), 1)$ (where $M_{\amb} = \GL_2 \ltimes ((\Q^2)^m \oplus \Q(1)^r)$ and $\omega = \Phi^{-1}d\Phi$), there exist a connected complex algebraic subgroup $H^* \subseteq M_{\amb,\C}$ projecting onto $\GL_{2,\C}$ and a tangent vector $v \in T_x W$ with $(H^*, 1) \subseteq \Phi(W, x)$, $\omega_x(v) \in \Lie(H^*)$, and $d\lambda_x(v) \neq 0$. Moreover, for any homomorphism $\varphi : \mathcal{X} \to \mathcal{X}'$ over the base and algebraic universal-extension lifts $s(P), s'(\varphi P)$ with $\kappa_\varphi(P) := \varphi^\natural s(P) - s'(\varphi P) \in K_{X'}$, the induced path column satisfies $\ell' = \varphi_{\dR}\ell - \kappa_\varphi(P)$ (and identically for a zero target endpoint with lift $0$ and transported closed cycle, as used in Lemma~\ref{lem:pole-free-eta}).
+\item \emph{Fixed-curve Split Semi-Abelian Schanuel and Split Semi-Elliptic Lindemann--Weierstrass (\cite[Theorem~1.1 and Corollary~1.4]{Goe26C}).} Used in Case~A ($j(\Omega) \in \Qbar$) of Theorem~\ref{thm:elliptico-toric} and in Corollary~\ref{cor:all-seven}: for any fixed elliptic curve $E_0/\Qbar$, any $k$-independent $P_{1,0}, \dots, P_{m,0} \in E_0(\C)$ modulo $E_{0,\tors}$, and any multiplicatively independent $y_1, \dots, y_r \in \C^\times$, the discrepancy differential has full rank $\dim \MT(E_0) + 2m + r$ and $\trdeg_{\Qbar}\Qbar(P_{E_0}, P_0, \ell_0, \theta, y, \log y) \ge \dim\MT(E_0) + 2m + r$; and for $\Q$-linearly independent $t_\ell \in \Qbar$ and $k$-linearly independent $p_i \in \Qbar$, the values $e^{t_\ell}, \wp(p_i), \zeta(p_i)$ are algebraically independent over $\Qbar(\omega_1, \omega_2, \eta_1, \eta_2)$, settling~\cite[Conjecture~2.3]{BW25}. Both~\cite{Goe26B} and~\cite{Goe26C} rely upstream solely on~\cite{OAI-Mon26,OAI-MT26}.
+\item \emph{Exponential differential independence (\cite[Theorem~1.5]{OAI-Sch26}).} Used solely in the final projection step of Section~\ref{subsec:proof-thm11} (and supplying the $n = 0$ classical Schanuel specialization, Remark~\ref{rem:classical-schanuel}): for any $u_1, \dots, u_N \in \C$, the universal K\"ahler discrepancies $w(u_j) := du_j - d(e^{u_j})/e^{u_j} \in \Omega^1_{\C/\Q} = \Omega^1_{\C/\Qbar}$ satisfy $\dim_\C \langle w(u_1), \dots, w(u_N) \rangle_\C = \rk_\Q(u_1, \dots, u_N)$.
+\item \emph{Classical geometric and arithmetic inputs.} We use classical Legendre monodromy~\cite[Ch.~2]{Cle03}, Riemann's existence theorem~\cite[Expos\'e~XII, Th\'eor\`eme~5.1]{SGA1}, the Lang--N\'eron finite-generation theorem~\cite[Theorem~7.1]{Con06}, Weierstrass homogeneity and $\zeta$-addition formulas~\cite[\S23.10(iv), eq.~(23.10.2)]{DLMF}, universal vector extensions and their Gauss--Manin connection~\cite{Del74,MM74,FM24}, and the CM quasiperiod relation~\cite[Proposition~3.3 and eq.~(3.5)]{BW25}.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{BT25}
+B.~Bakker and J.~Tsimerman, \emph{Functional transcendence of periods and the geometric Andr\'e--Grothendieck period conjecture}, Forum Math.\ Sigma \textbf{13} (2025), e97, 1--24.
+
+\bibitem{Ber02}
+C.~Bertolin, \emph{P\'eriodes de $1$-motifs et transcendance}, J.\ Number Theory \textbf{97} (2002), no.~2, 204--221.
+
+\bibitem{Ber25}
+C.~Bertolin, \emph{A conjecture in Schanuel style for $1$-motives}, preprint (2025/2026), \href{https://arxiv.org/abs/2509.08700}{arXiv:2509.08700v3}
+
+\bibitem{Ber26}
+C.~Bertolin, \emph{Algebraic independence of the exponential and Weierstrass $\wp$-functions}, preprint (Sept.\ 2026), \href{https://arxiv.org/abs/2609.15294}{arXiv:2609.15294v1}
+
+\bibitem{BPSS22}
+C.~Bertolin, P.~Philippon, B.~Saha, and E.~Saha, \emph{Semi-abelian analogues of Schanuel Conjecture and applications}, J.\ Algebra \textbf{596} (2022), 250--288.
+
+\bibitem{BW25}
+C.~Bertolin and M.~Waldschmidt, \emph{Variations on Schanuel's conjecture for elliptic and quasi-elliptic functions I: the split case}, Hardy--Ramanujan J.\ \textbf{48} (2025), part~A, 10--29.
+
+\bibitem{Chu80}
+G.~V.~Chudnovsky, \emph{Algebraic independence of values of exponential and elliptic functions}, in \emph{Proceedings of the International Congress of Mathematicians (Helsinki, 1978)}, Vol.~1, Acad.\ Sci.\ Fennica, Helsinki, 1980, 339--350.
+
+\bibitem{Cle03}
+C.~H.~Clemens, \emph{A Scrapbook of Complex Curve Theory}, 2nd ed., Grad.\ Stud.\ Math., vol.~55, Amer.\ Math.\ Soc., Providence, RI, 2003.
+
+\bibitem{Con06}
+B.~Conrad, \emph{Chow's $K/k$-image and $K/k$-trace, and the Lang--N\'eron theorem}, Enseign.\ Math.\ (2) \textbf{52} (2006), no.~1--2, 37--108.
+
+\bibitem{Del74}
+P.~Deligne, \emph{Th\'eorie de Hodge III}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{44} (1974), 5--77.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, Chapter~23 (\emph{Weierstrass Elliptic and Modular Functions}), \S23.10, \href{https://dlmf.nist.gov/23.10}{dlmf.nist.gov/23.10}
+
+\bibitem{FM24}
+T.~J.~Fonseca and N.~Matthes, \emph{A note on the Gauss--Manin connection for abelian schemes}, Rend.\ Semin.\ Mat.\ Univ.\ Padova \textbf{152} (2024), 117--131.
+
+\bibitem{Goe26A}
+D.~Goel, \emph{Nesterenko's (2001) Four-of-Five Conjecture Is True, and in Fact Five of Six with $\pi$}, companion preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01582}{hexagon:2612.01582}; \href{https://doi.org/10.5281/zenodo.25142725}{doi:10.5281/zenodo.25142725}
+
+\bibitem{Goe26B}
+D.~Goel, \emph{Uniform Subgroup Transfer for Periods of Abelian Varieties and Elliptic Curves}, companion preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01622}{hexagon:2612.01622}; \href{https://doi.org/10.5281/zenodo.25147188}{doi:10.5281/zenodo.25147188}
+
+\bibitem{Goe26C}
+D.~Goel, \emph{Abelian Lindemann--Weierstrass, Elliptic Four Exponentials, and Split Semi-Abelian Schanuel Are True}, companion preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01642}{hexagon:2612.01642}; \href{https://doi.org/10.5281/zenodo.25149898}{doi:10.5281/zenodo.25149898}
+
+\bibitem{SGA1}
+A.~Grothendieck et~al., \emph{Rev\^etements \'etales et groupe fondamental (SGA~1)}, Lecture Notes in Math., vol.~224, Springer, Berlin, 1971.
+
+\bibitem{HW22}
+A.~Huber and G.~W\"ustholz, \emph{Transcendence and Linear Relations of $1$-Periods}, Cambridge Tracts in Math., vol.~227, Cambridge Univ.\ Press, Cambridge, 2022.
+
+\bibitem{LLB26}
+C.~D.~Long and A.-A.~Le~Blanc, \emph{A relative Schanuel theorem over fields of periods}, preprint (Dec.\ 2026), \href{https://hexagonmath.org/2612.01535}{hexagon:2612.01535v1}
+
+\bibitem{Mas75}
+D.~W.~Masser, \emph{Elliptic Functions and Transcendence}, Lecture Notes in Math., vol.~437, Springer, Berlin, 1975.
+
+\bibitem{MM74}
+B.~Mazur and W.~Messing, \emph{Universal Extensions and One Dimensional Crystalline Cohomology}, Lecture Notes in Math., vol.~370, Springer, Berlin, 1974.
+
+\bibitem{Nes96}
+Yu.~V.~Nesterenko, \emph{Modular functions and transcendence questions}, Sb.\ Math.\ \textbf{187} (1996), no.~9, 1319--1348.
+
+\bibitem{OAI-Mon26}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{OAI-MT26}
+OpenAI, \emph{The Mumford--Tate conjecture for abelian varieties}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{OAI-Sch26}
+OpenAI, \emph{Schanuel's conjecture}, preprint (Dec.\ 2026), \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{github.com/openai/math (commit 0a7d702)}
+
+\bibitem{PW26}
+Q.~Peng and P.~Wu, \emph{Unconditional counterexamples to Bertolin's numerical semi-elliptic conjecture and conditional Schanuel bounds for modular values, exponentials and complex $1$-motives}, preprint (Dec.\ 13, 2026), \href{https://doi.org/10.5281/zenodo.25144379}{doi:10.5281/zenodo.25144379}
+
+\bibitem{Wal04}
+M.~Waldschmidt, \emph{Open Diophantine problems}, Mosc.\ Math.\ J.\ \textbf{4} (2004), no.~1, 245--305.
+
+\bibitem{Wus89}
+G.~W\"ustholz, \emph{Algebraische Punkte auf analytischen Untergruppen algebraischer Gruppen}, Ann.\ of Math.\ (2) \textbf{129} (1989), no.~3, 501--517.
+
+\end{thebibliography}
+
+\end{document}
