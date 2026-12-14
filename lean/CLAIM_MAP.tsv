@@ -1,0 +1,20 @@
+id	paper_ref	tex_lines	lean_declaration	status	scope
+T01	§3 Lem. 3.1, Lem. 3.3 algebraic core, §3.3 eq. (3.6) & full rank	449-459, 510-524, 533-537, 543, 553-555	LegendreMonodromy.legendre_monodromy_schur_splitting_and_perfect_separation	COMPARED	Sole compared standalone pure-Mathlib theorem (mod-4 congruence & -I_2 exclusion, polynomial density on 2 nu Z, unipotent generation of SL_2(C), sl_2(C) span, SL_2(Q) Schur annihilator, H^1(SL_2(Q), Q^2)=0 with integral clearing, AddGroup.FG 2^n-divisibility implies torsion, span-of-brackets separation [l,l]=p+0, and exact rank 4+2m+r)
+C01	§1.1, §2.1	259, 329-351	EllipticSchanuel.legendre_disc_and_j_invariance	SUPPORTING	Unconditional pure-Mathlib (Legendre discriminant, j-invariant formula, homothety invariance, trdeg_Q = trdeg_Qbar)
+C02	§3.3 eq. (3.7)	539-551	EllipticSchanuel.toric_mc_projection_identity	SUPPORTING	Unconditional pure-Mathlib ((1+r)x(1+r) block-matrix inverse & Maurer-Cartan projection M^-1 dM)
+C03	Lemma 3.1	449-458	EllipticSchanuel.lemma_3_1_pure_legendre_monodromy	SUPPORTING	Unconditional pure-Mathlib (algebraic core: mod-4 congruence, -I_2 exclusion, polynomial density, unipotent generation, sl_2 span)
+C04	Lemma 3.2	467-494	EllipticSchanuel.lemma_3_2_graph_commutators	SUPPORTING	Unconditional pure-Mathlib (algebraic/Lie Maurer-Cartan transform & commutator inclusion from supplied subspaces)
+C05	Lemma 3.3	500-524	EllipticSchanuel.lemma_3_3_independent_sections_monodromy	SUPPORTING	Conditional deduction on hsurj, hsub, and LangNeronBridge
+C06	§3.3 eq. (3.6)	533-537	EllipticSchanuel.perfect_derived_separation	SUPPORTING	Unconditional pure-Mathlib over C ([l, l] = p + 0 for l <= p + C^r projecting onto p + 0)
+C07	§3.3	543, 553-555	EllipticSchanuel.exact_full_differential_rank	SUPPORTING	Unconditional pure-Mathlib (ker(dPiTor) = p + 0 of finrank 3 + 2m and finrank Ax = 4 + 2m + r from supplied projected rank 1 + r)
+C08	Theorem 1.1	247-274	EllipticSchanuel.thm_1_1_elliptico_toric	SUPPORTING	Conditional reduction on Theorem11Premises (FixedJBridge and VaryingJBridge)
+C09	Lemma 4.1	623-638	EllipticSchanuel.lemma_4_1_pole_free_quasiperiod	SUPPORTING	Conditional reduction on QuasiperiodBridge
+C10	Theorem 1.2	279-284, 643-671	EllipticSchanuel.thm_1_2_split_semi_elliptic_schanuel	SUPPORTING	Conditional deduction from Theorem11Premises and QuasiperiodBridge
+C11	Corollary 1.3	286-291, 674-676	EllipticSchanuel.cor_1_3_elliptic_schanuel	SUPPORTING	Conditional deduction (s = 0 specialization of C10)
+C12	Theorem 1.4(1)	295-298, 683-705	EllipticSchanuel.thm_1_4_part1_semi_elliptic_logs	SUPPORTING	Conditional deduction from Theorem11Premises, QuasiperiodBridge, and EllipticAlgebraBridge
+C13	Theorem 1.4(2)	299, 707-734	EllipticSchanuel.thm_1_4_part2_zeta_conjecture	SUPPORTING	Conditional deduction from Theorem11Premises, QuasiperiodBridge, and EllipticAlgebraBridge
+C14	Corollary 1.5	305-307, 736-738	EllipticSchanuel.cor_1_5_all_seven_bw_conjectures	SUPPORTING	Conditional packaging on FullSevenPremises (none of the seven conjectures proved unconditionally in Lean)
+C15	§5	742	EllipticSchanuel.consistency_check_modular_schanuel	SUPPORTING	Conditional deduction (m = 0, r = 1 specialization from Theorem11Premises)
+C16	§1.1	247-255	EllipticSchanuel.nonvacuity_gaussian_lattice	SUPPORTING	Unconditional pure-Mathlib (inhabitation witness of OrientedLattice via Gaussian PeriodPair Z + Z i only)
+N01	Geometric & analytic steps	458-494, 519-523, 551, 623-738		OUTSIDE	Pullback & Zariski closure of Legendre monodromy, analytic graph closure R^o & Maurer-Cartan ODE transport, Lang-Neron & Riemann existence 2^n-division lifting, OpenAI exponential differential independence, and all seven Bertolin-Waldschmidt conjectures
+N02	Expository material	1-246, 743-857		OUTSIDE	Figures 1-3, Table 1, historical survey, Open Questions 5.1-5.2, and Appendix A literature comparison

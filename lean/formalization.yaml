@@ -1,0 +1,180 @@
+version: v0.4
+project:
+  name: Pure Legendre monodromy, SL2(Q) Schur-cocycle splitting, and perfect-derived separation
+  description: >-
+    Lean proves
+    LegendreMonodromy.legendre_monodromy_schur_splitting_and_perfect_separation,
+    formalizing the pure group-theoretic, representation-theoretic,
+    Lie-algebraic, and abelian-group core of Section 3 (Lemma 3.1 lines
+    449-459, Lemma 3.3 algebraic core lines 510-524, and Section 3.3
+    perfect-derived separation and full differential rank lines 533-537, 543,
+    and 553-555) in The Elliptic Schanuel Conjecture Holds, Completing All
+    Seven Bertolin-Waldschmidt Conjectures. Both the compared statement and its
+    standalone proof use only Mathlib definitions, zero custom interface
+    structures, and zero custom axioms: (1) for u_0 = !![1, 2; 0, 1] and
+    u_1 = !![1, 0; -2, 1] in SL_2(Z), every element of Subgroup.closure {u_0, u_1}
+    satisfies diagonal entries == 1 (mod 4) and off-diagonal entries == 0 (mod 2),
+    excluding -I_2; any complex polynomial vanishing on {2 nu k : k in Z}
+    (nu >= 1) is zero; the upper and lower elementary unipotent subgroups
+    generate all of SL_2(C); and E, F, [E, F] span sl_2(C); (2) every proper
+    SL_2(Q)-invariant Q-subspace of (Q^2)^m is annihilated by a nonzero
+    integral row d in Z^m; every 1-cocycle c : SL_2(Q) -> Q^2 splits
+    (a v + c(a) = v) and denominator clearing yields N > 0 and w in Z^2
+    satisfying the cleared rational cocycle identity a w + N c(a) = w (cf.
+    line 516, with geometric identification of the cocycle outside scope); and
+    in any finitely generated abelian group MW, divisibility by every 2^n
+    implies torsion (line 523); (3) inside gl_2(C) x (C^2)^m x C^r with
+    semidirect bracket and toric projection dPiTor(X, u, v) = (tr(X), v)
+    (kernel pIdeal), for any C-subspace l assuming tr(X) = 0 and surjective
+    projection onto pIdeal (lines 145-150), the C-span of brackets [l, l]
+    equals pIdeal; dim_C pIdeal = 3 + 2m; and taking pIdeal <= Ax and
+    dim_C dPiTor(Ax) = 1 + r as inputs (lines 152-155) yields
+    dim_C Ax = 4 + 2m + r. Geometric monodromy pullback and Zariski-closure
+    passage, index-2 membership in Gamma(2), analytic graph closure R^o and
+    Maurer-Cartan ODE transport (Lemma 3.2), Lang-Neron finite generation and
+    Riemann existence 2^n-division lifting, OpenAI exponential differential
+    independence (line 551), Lemma 4.1, Theorems 1.1, 1.2, 1.4, Corollaries
+    1.3 and 1.5 (none of the seven Bertolin-Waldschmidt conjectures is proved
+    unconditionally in Lean), and the 16 separate EllipticSchanuel declarations
+    remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: [11J81, 14K05, 17B20]
+sources:
+- title: The Elliptic Schanuel Conjecture Holds, Completing All Seven Bertolin-Waldschmidt Conjectures
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25150874
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25150874
+  relationship: formalizes
+  note: >-
+    Public v1.01 TeX (elliptic_schanuel_bertolin_waldschmidt_v1.01.tex at main
+    commit 468b14a5a96c3e29cf5920910bf21a97745b62a5, 857 lines; also posted at
+    https://hexagonmath.org/2612.01656), Section 3 Lemma 3.1 algebraic core
+    (lines 449-459), Lemma 3.3 algebraic core (lines 510-524), and Section 3.3
+    perfect-derived separation and full differential rank (lines 533-537, 543,
+    and 553-555).
+- title: A Scrapbook of Complex Curve Theory
+  authors: [C. Herbert Clemens]
+  id: 10.1090/gsm/055
+  type: book
+  location: https://doi.org/10.1090/gsm/055
+  relationship: background
+  note: Classical background on Legendre elliptic family monodromy matrices U_0 and U_1.
+- title: Semi-abelian analogues of Schanuel conjecture and applications
+  authors: [Cristiana Bertolin, Patrice Philippon, Biswajyoti Saha, Ekata Saha]
+  id: 10.1016/j.jalgebra.2021.12.040
+  type: paper
+  location: https://doi.org/10.1016/j.jalgebra.2021.12.040
+  relationship: background
+  note: Background on semi-abelian and elliptic analogues of Schanuel's conjecture.
+- title: On Schanuel's Conjectures
+  authors: [James Ax]
+  id: 10.2307/1970774
+  type: paper
+  location: https://doi.org/10.2307/1970774
+  relationship: background
+  note: Origin of the functional Ax-Schanuel theorem and differential-algebraic rank bounds.
+- title: Algebraische Punkte auf Analytischen Untergruppen algebraischer Gruppen
+  authors: [Gisbert Wüstholz]
+  id: 10.2307/1971515
+  type: paper
+  location: https://doi.org/10.2307/1971515
+  relationship: background
+  note: Background on analytic subgroup theorems and elliptic transcendence.
+related_formalizations:
+- id: lean/EllipticSchanuel/PureMonodromy.lean
+  relationship: extends
+  note: >-
+    Unifies and strengthens lemma_3_1_pure_legendre_monodromy, the pure
+    SL_2(Q) Schur annihilator / H^1(SL_2(Q), Q^2)=0 splitting / AddGroup.FG
+    2^n-divisibility core of LangNeronMonodromy.lean, and perfect_derived_separation
+    / exact_full_differential_rank of PerfectSeparation.lean directly over
+    pure Mathlib types with zero custom definitions in either
+    RegistryChallenge.lean or RegistrySolution.lean.
+status:
+  completeness: partial
+  scope: >-
+    LegendreMonodromy.legendre_monodromy_schur_splitting_and_perfect_separation
+    alone is compared. Both the compared statement and the proof use only
+    Mathlib definitions, zero custom interface structures, and zero custom
+    axioms. RegistrySolution imports only Mathlib. RegistryChallenge contains
+    one intentional comparison placeholder. The solution and supporting library
+    have no open proofs or custom axioms. The 16 separate declarations of
+    EllipticSchanuel (7 unconditional and 9 conditional on explicit external
+    interfaces) are separate and outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini developed the supporting
+      EllipticSchanuel library and authored, proved, and packaged the
+      standalone LegendreMonodromy theorem. Separate Google Gemini and OpenAI
+      Codex sessions independently reviewed the statement, scope, and package
+      and verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The compared theorem formalizes the pure group-theoretic,
+    representation-theoretic, Lie-algebraic, and abelian-group core of Section
+    3 (public v1.01 TeX lines 449-459, 510-524, 533-537, 543, and 553-555).
+    Specifically: Part (1) establishes the mod-4/mod-2 congruence and -I_2
+    exclusion on Subgroup.closure {u_0, u_1}, polynomial vanishing on 2 nu Z,
+    unipotent generation of SL_2(C), and sl_2(C) span (without claiming index
+    two in Gamma(2) or geometric monodromy Zariski density); Part (2) proves
+    the SL_2(Q) Schur annihilator, the cleared rational cocycle identity
+    a w + N c(a) = w (cf. line 516, with the geometric identification of that
+    cocycle outside scope), and that divisibility by every 2^n in a finitely
+    generated abelian group implies torsion (line 523); Part (3) proves that
+    the C-span of brackets [l, l] equals pIdeal under trace-zero and projection
+    surjectivity hypotheses (lines 145-150), computes dim_C pIdeal = 3 + 2m,
+    and deduces dim_C Ax = 4 + 2m + r taking pIdeal <= Ax and projected rank
+    1 + r as explicit inputs (lines 152-155). Geometric pullback and
+    Zariski-closure passage, analytic graph closure R^o and Maurer-Cartan ODE
+    transport (Lemma 3.2), Lang-Neron finite generation and Riemann existence
+    2^n-division lifting (lines 519-523), OpenAI exponential differential
+    independence (line 551), Lemma 4.1, Theorems 1.1, 1.2, 1.4, Corollaries
+    1.3 and 1.5 (all seven Bertolin-Waldschmidt conjectures), and the 16
+    separate EllipticSchanuel declarations remain outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all three parts of
+    LegendreMonodromy.legendre_monodromy_schur_splitting_and_perfect_separation
+    across edge cases (m = 0, r = 0, nu = 1, (-1) % 4 = 3, central -I_2 cocycle
+    splitting, divisibility by every 2^n in Z/3 vs torsion-free quotients, and
+    rank-nullity in gl_2(C) x (C^2)^m x C^r) against public v1.01 TeX lines
+    449-459, 510-524, 533-537, 543, and 553-555.
+alignment:
+  namespace: LegendreMonodromy
+  statements:
+  - source: >-
+      (1) For u_0 = !![1, 2; 0, 1] and u_1 = !![1, 0; -2, 1] in SL_2(Z),
+      Subgroup.closure {u_0, u_1} preserves diagonal == 1 (mod 4) and
+      off-diagonal == 0 (mod 2), excluding -I_2; every P : Polynomial C
+      vanishing on {2 nu k : k in Z} (nu > 0) is zero; elementary upper and
+      lower unipotent subgroups generate SL_2(C); and E, F, [E, F] span
+      sl_2(C) (Lemma 3.1 algebraic core, lines 449-459).
+      (2) Every proper SL_2(Q)-invariant Q-subspace U < (Q^2)^m is annihilated
+      by a nonzero integral row d in Z^m; every 1-cocycle c : SL_2(Q) -> Q^2
+      splits (a v + c a = v) and yields N > 0, w in Z^2 satisfying the cleared
+      rational cocycle identity a w + N c(a) = w (cf. line 516); and in any
+      finitely generated abelian group MW, divisibility by every 2^n implies
+      torsion (Lemma 3.3 algebraic core, lines 510-524).
+      (3) In gl_2(C) x (C^2)^m x C^r with semidirect bracket and
+      dPiTor(X, u, v) = (tr(X), v) (kernel pIdeal), for any C-subspace l with
+      tr(X) = 0 projecting onto pIdeal, the C-span of brackets [l, l] equals
+      pIdeal (eq. (3.6), lines 533-537); dim_C pIdeal = 3 + 2m; and taking
+      pIdeal <= Ax and dim_C dPiTor(Ax) = 1 + r as inputs yields
+      dim_C Ax = 4 + 2m + r (lines 543 and 553-555).
+    lean: LegendreMonodromy.legendre_monodromy_schur_splitting_and_perfect_separation
+    module: RegistryChallenge
+    status: proved

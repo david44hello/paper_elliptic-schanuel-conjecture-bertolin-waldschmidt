@@ -1,24 +1,15 @@
-# The Elliptic Schanuel Conjecture Holds, Completing All Seven Bertolin–Waldschmidt Conjectures
+# Pure Legendre monodromy, SL₂(ℚ) Schur-cocycle splitting, and perfect-derived separation
 
-**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.01 (pure-hand version 1, December 13, 2026)  
-**Companion series:** Paper 4 of 4 (capstone) on semi-abelian, semi-elliptic, and modular Schanuel theory.
+Both the compared statement and its standalone proof use only Mathlib definitions, zero custom interface structures, and zero custom axioms. Lean proves the mod-4 congruence and `-I₂` exclusion on `Subgroup.closure {u₀, u₁}` in `SL₂(ℤ)`, polynomial vanishing on `{2 ν k : k ∈ ℤ}`, unipotent generation of `SL₂(ℂ)`, the `E, F, [E, F]` span of `sl₂(ℂ)`, the `SL₂(ℚ)` integral Schur annihilator and cleared rational cocycle identity `a w + N • c(a) = w`, that divisibility by every `2^n` in a finitely generated abelian group implies torsion, the span-of-brackets separation `[l, l] = p ⊕ 0` in `gl₂(ℂ) × (ℂ²)ᵐ × ℂʳ`, and exact full differential rank `4 + 2m + r`, formalizing the pure algebraic core of [Section 3 (Lemma 3.1, Lemma 3.3 algebraic core, and Section 3.3 perfect-derived separation & full rank)](https://doi.org/10.5281/zenodo.25150874) (also posted on [Hexagon](https://hexagonmath.org/2612.01656)).
 
-## Abstract
+| Component | Verified result |
+|---|---|
+| Pure Legendre monodromy core (Lemma 3.1, lines 449–459) | For `u₀ = !![1, 2; 0, 1]` and `u₁ = !![1, 0; -2, 1]` in `SL₂(ℤ)`, every element of `Subgroup.closure {u₀, u₁}` has diagonal entries `≡ 1 (mod 4)` and off-diagonal entries `≡ 0 (mod 2)`, excluding `-I₂`; any `P : Polynomial ℂ` vanishing on `{2 ν k : k ∈ ℤ}` (`ν > 0`) is `0`; upper and lower elementary unipotents generate `SL₂(ℂ)`; and `E, F, [E, F]` span `sl₂(ℂ)`. |
+| `SL₂(ℚ)` Schur annihilator, cocycle splitting, & torsion (Lemma 3.3, lines 510–524) | Every proper `SL₂(ℚ)`-invariant `ℚ`-subspace of `(ℚ²)ᵐ` is annihilated by a nonzero integral row `d ∈ ℤᵐ`; every `1`-cocycle `c : SL₂(ℚ) → ℚ²` splits (`a v + c(a) = v`) and denominator clearing gives `N > 0`, `w ∈ ℤ²` obeying the cleared rational cocycle identity `a w + N • c(a) = w` (cf. line 516); in any finitely generated abelian group, divisibility by every `2^n` implies torsion (line 523). |
+| Perfect-derived separation & full rank (§3.3, lines 533–537, 543, 553–555) | Inside `gl₂(ℂ) × (ℂ²)ᵐ × ℂʳ` with semidirect bracket and `dPiTor(X, u, v) = (tr(X), v)` (`pIdeal = ker dPiTor`), assuming `tr(X) = 0` on `l` and surjective projection onto `pIdeal`, the `ℂ`-span of brackets `[l, l]` equals `pIdeal` (eq. (3.6)); `dim_ℂ pIdeal = 3 + 2m`; taking `pIdeal ≤ Ax` and `dim_ℂ dPiTor(Ax) = 1 + r` as inputs gives `dim_ℂ Ax = 4 + 2m + r`. |
 
-We prove the Split Semi-Elliptic and Elliptic Schanuel Conjectures for every complex lattice Omega in C, with no algebraicity restriction on g_2, g_3 or j(Omega), building on our companion papers (which handle fixed algebraic curves and Conjecture 2.3 via uniform subgroup transfer) and the December 2026 period-monodromy, Mumford–Tate, and exponential Schanuel preprints of OpenAI. For transcendental j(Omega) and points independent modulo periods, torsion, and 2 pi i Q, we transfer the varying Legendre parameter onto a smooth open of the subgroup graph closure, prove via Lang–Néron finite generation and 2-adic Kummer divisibility that elliptic-translation geometric monodromy is Zariski dense in SL_2 semidirect (Q^2)^m, separate elliptic translations from correlated toric monodromy via [p, p] = p and [l, l] = p + 0, and project onto exponential differential independence for exact rank 4 + 2m + r (Conjectures 4.1 and 4.3). A pole-free period-intersection count then deduces Conjectures 2.1, 2.2, 2.4, and 2.8, completing all seven split semi-elliptic conjectures of Bertolin and Waldschmidt (2025).
+[Statement](lean/RegistryChallenge.lean) · [Proof](lean/RegistrySolution.lean) · [Guide](lean/WHAT_TO_READ.md) · [How to verify](lean/README.md)
 
-## Files
+The sole comparison covers `LegendreMonodromy.legendre_monodromy_schur_splitting_and_perfect_separation` (the pure algebraic core of Section 3 in the [public `v1.01` TeX](https://github.com/david44hello/paper_elliptic-schanuel-conjecture-bertolin-waldschmidt/blob/468b14a5a96c3e29cf5920910bf21a97745b62a5/elliptic_schanuel_bertolin_waldschmidt_v1.01.tex), lines 449–459, 510–524, 533–537, 543, and 553–555). Index-2 membership in `Γ(2)`, geometric monodromy pullback and Zariski-closure passage (Lemma 3.1), analytic graph closure `R°` and Maurer–Cartan ODE transport (Lemma 3.2, lines 467–494), the geometric identification of the cocycle at line 516, Lang–Néron finite generation of `E_λ(K)` and Riemann existence `2^n`-division lifting (lines 519–523), exponential differential independence (line 551), pole-free quasiperiods (Lemma 4.1), and Theorems 1.1, 1.2, 1.4 and Corollaries 1.3 and 1.5 (all seven Bertolin–Waldschmidt conjectures — none proved unconditionally in Lean) remain outside it. The [supporting library](lean/CLAIM_MAP.tsv) contains 16 separate declarations in `EllipticSchanuel` (7 unconditional and 9 conditional on explicit external interfaces).
 
-- `elliptic_schanuel_bertolin_waldschmidt_v1.01.pdf` — Focused manuscript (19 pages, 3 figures, 1 table)
-- `elliptic_schanuel_bertolin_waldschmidt_v1.01.tex` — Standalone LaTeX source
-
-## Companion Papers
-
-- Paper 1: *Nesterenko's (2001) Four-of-Five Conjecture Is True, and in Fact Five of Six with pi* — [Hexagon 2612.01582](https://hexagonmath.org/2612.01582) | [Zenodo DOI 10.5281/zenodo.25142725](https://doi.org/10.5281/zenodo.25142725) | [GitHub](https://github.com/david44hello/paper_nesterenko-five-number-conjecture-modular-schanuel)
-- Paper 2: *Uniform Subgroup Transfer for Periods of Abelian Varieties and Elliptic Curves* — [Hexagon 2612.01622](https://hexagonmath.org/2612.01622) | [Zenodo DOI 10.5281/zenodo.25147188](https://doi.org/10.5281/zenodo.25147188) | [GitHub](https://github.com/david44hello/paper_uniform-subgroup-transfer-abelian-elliptic)
-- Paper 3: *Abelian Lindemann–Weierstrass, Elliptic Four Exponentials, and Split Semi-Abelian Schanuel Are True* — [Hexagon 2612.01642](https://hexagonmath.org/2612.01642) | [Zenodo DOI 10.5281/zenodo.25149898](https://doi.org/10.5281/zenodo.25149898) | [GitHub](https://github.com/david44hello/paper_abelian-lindemann-weierstrass-semi-abelian-schanuel)
-
-## Rights
-
-All rights reserved. (A formal Lean 4 verification companion will be added in a subsequent release under Apache 2.0.)
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

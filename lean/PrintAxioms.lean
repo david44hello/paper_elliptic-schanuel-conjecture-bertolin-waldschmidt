@@ -1,0 +1,23 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import EllipticSchanuel
+public import RegistrySolution
+
+#print axioms LegendreMonodromy.legendre_monodromy_schur_splitting_and_perfect_separation
+#print axioms EllipticSchanuel.legendre_disc_and_j_invariance
+#print axioms EllipticSchanuel.toric_mc_projection_identity
+#print axioms EllipticSchanuel.lemma_3_1_pure_legendre_monodromy
+#print axioms EllipticSchanuel.lemma_3_2_graph_commutators
+#print axioms EllipticSchanuel.lemma_3_3_independent_sections_monodromy
+#print axioms EllipticSchanuel.perfect_derived_separation
+#print axioms EllipticSchanuel.exact_full_differential_rank
+#print axioms EllipticSchanuel.thm_1_1_elliptico_toric
+#print axioms EllipticSchanuel.lemma_4_1_pole_free_quasiperiod
+#print axioms EllipticSchanuel.thm_1_2_split_semi_elliptic_schanuel
+#print axioms EllipticSchanuel.cor_1_3_elliptic_schanuel
+#print axioms EllipticSchanuel.thm_1_4_part1_semi_elliptic_logs
+#print axioms EllipticSchanuel.thm_1_4_part2_zeta_conjecture
+#print axioms EllipticSchanuel.cor_1_5_all_seven_bw_conjectures
+#print axioms EllipticSchanuel.consistency_check_modular_schanuel
+#print axioms EllipticSchanuel.nonvacuity_gaussian_lattice
