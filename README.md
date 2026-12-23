@@ -1,8 +1,12 @@
-# The Elliptic Schanuel Conjecture Holds, Completing All Seven Bertolin–Waldschmidt Conjectures
+# The Elliptic Schanuel Conjecture Holds, Completing All Seven Bertolin-Waldschmidt Conjectures
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** 1.01 (pure-hand version 1, December 13, 2026)  
-**Companion series:** Paper 4 of 4 (capstone) on semi-abelian, semi-elliptic, and modular Schanuel theory.
+**Version:** v3  
+**Permanent record:** https://mathpreprints.org/VKSUT.KCKUI  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25559969  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25150874  
+**Hexagon:** https://hexagonmath.org/2612.01656  
+**Companion series:** Paper 4 of 4 (capstone) on semi-abelian, semi-elliptic, and modular Schanuel theory.  
 
 ## Abstract
 
@@ -10,8 +14,13 @@ We prove the Split Semi-Elliptic and Elliptic Schanuel Conjectures for every com
 
 ## Files
 
-- `elliptic_schanuel_bertolin_waldschmidt_v1.01.pdf` — Focused manuscript (19 pages, 3 figures, 1 table)
-- `elliptic_schanuel_bertolin_waldschmidt_v1.01.tex` — Standalone LaTeX source
+- `paper/elliptic_schanuel_bertolin_waldschmidt_v3.pdf` — Focused manuscript PDF (`v3`).
+- `paper/elliptic_schanuel_bertolin_waldschmidt_v3.tex` — Standalone public LaTeX source (`v3`).
+- `lean/` — Lean 4 formalization companion (pinned at tag [`v2.01`](https://github.com/david44hello/paper_elliptic-schanuel-conjecture-bertolin-waldschmidt/tree/v2.01/lean), Apache License 2.0).
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_elliptic-schanuel-conjecture-bertolin-waldschmidt/tree/v2.01/lean (checked with `lake comparator` using `nanoda` 0.4.32). 0 of 1 checked statements are proved unconditionally, and 1 (the pure-Mathlib algebraic core of Section 3: the mod-4 congruence, minus-identity exclusion, polynomial vanishing on 2*nu*Z for nu > 0, unipotent generation, and Lie-algebra span of Lemma 3.1, the Schur annihilator for proper invariant rational subspaces, rational 1-cocycle splitting with integral clearing, and the 2^n-divisibility torsion criterion for finitely generated abelian groups of Lemma 3.3, and the perfect-derived bracket separation and full differential-rank identity of Section 3.3) is proved from trace-zero and surjective elliptic-projection hypotheses for the bracket-separation clause and kernel containment and projected rank 1 + r for the differential-rank clause, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems 1.1, 1.2, and 1.4, Corollaries 1.3 and 1.5, Lemma 3.2, Lemma 4.1, and the geometric and analytic realization of Lemmas 3.1 and 3.3 and Section 3.3 are not formalized as stated.
 
 ## Companion Papers
 
@@ -21,4 +30,4 @@ We prove the Split Semi-Elliptic and Elliptic Schanuel Conjectures for every com
 
 ## Rights
 
-All rights reserved. (A formal Lean 4 verification companion will be added in a subsequent release under Apache 2.0.)
+Manuscript and LaTeX source: Copyright © Dave Goel 2026–now. All rights reserved. Lean 4 formalization (`lean/` at tag `v2.01`): Apache License 2.0.
